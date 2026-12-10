@@ -265,7 +265,7 @@
       var strip = document.createElement('section');
       strip.id = 'tbt-wa-strip';
       strip.innerHTML =
-        '<div class="tbt-wa-inner"><div><h3>Ready to plan your Bali day?</h3><p>Choose WhatsApp for a quick chat with Budi, or use the enquiry form to email your trip details.</p></div><div class="tbt-wa-actions"><a class="tbt-wa-primary" data-lead-source="home_bottom_strip" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27d%20like%20to%20plan%20my%20Bali%20trip." target="_blank" rel="noopener">WhatsApp Budi</a><a class="tbt-booking-app" data-enquiry-form="true" data-lead-source="home_enquiry_form" href="/plan-trip.html#waForm">Get a quote</a></div></div>';
+        '<div class="tbt-wa-inner"><div><h3>Ready to plan your Bali day?</h3><p>Choose WhatsApp for a quick chat with Budi, or use the enquiry form to email your trip details.</p></div><div class="tbt-wa-actions"><a class="tbt-wa-primary" data-lead-source="home_bottom_strip" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27d%20like%20to%20plan%20my%20Bali%20trip." target="_blank" rel="noopener">WhatsApp Budi</a><a class="tbt-booking-app" data-enquiry-form="true" data-lead-source="home_enquiry_form" href="/plan-trip#waForm">Get a quote</a></div></div>';
       if (footer && footer.parentNode) footer.parentNode.insertBefore(strip, footer);
       else document.body.appendChild(strip);
     }
@@ -283,7 +283,7 @@
 
     var button = document.createElement('a');
     button.id = 'tbt-header-booking-app';
-    button.href = '/plan-trip.html#waForm';
+    button.href = '/plan-trip#waForm';
     button.dataset.enquiryForm = 'true';
     button.dataset.leadSource = 'header_enquiry_form';
     button.textContent = 'Get a quote';

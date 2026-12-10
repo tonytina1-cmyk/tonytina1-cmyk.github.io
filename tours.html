@@ -326,19 +326,25 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 .tbt-extra-offer p.tbt-extra-credit{font-size:10px;line-height:1.45;color:#637369;margin:0 0 12px;flex:none;overflow-wrap:anywhere}
 .tbt-extra-credit a{color:#176b4d;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:640px){.tbt-extra-offer .tbt-extra-photo{width:calc(100% + 36px);height:clamp(205px,58vw,300px);margin:-20px -18px 10px}}
-</style></head>
+</style><style id="tbt-accessible-catalogue">
+.section-head:not(.light)>p,.tour-card>p,#tours .tour-grid>.tour-card>p{color:#52675d}
+.tbt-extra-head .tbt-extra-num{color:#80581b}
+#tours .tour-grid>.tour-card>.tour-photo-credit{color:#52675d;opacity:1;font-size:12px}
+.site-footer .footer-policy-link,footer .footer-policy-link{color:#c8d3dc;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header" id="top">
     <div class="shell nav-wrap">
-      <a class="brand" href="/" aria-label="TBT Tours & Travel home">
+      <a class="brand" href="/">
         <span class="brand-mark">TBT</span>
         <span class="brand-copy"><strong>Tours & Travel</strong><small>by Budi Bali Driver</small></span>
       </a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="/tours.html">Tours</a>
+        <a href="/tours">Tours</a>
         <a href="/bali-airport-transfers/">Transfers</a>
         <a href="/#why">Why TBT</a>
-        <a href="/plan-trip.html">Enquire with Budi</a>
+        <a href="/plan-trip">Enquire with Budi</a>
         <a href="/#contact">Contact</a>
       </nav>
       <a class="btn btn-wa nav-cta" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27d%20like%20to%20book%20a%20Bali%20tour%20or%20transfer." target="_blank" rel="noopener">WhatsApp Budi</a>
@@ -386,7 +392,7 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
             <p>Slow down in one of Bali’s most beautiful rural areas, with rice terraces, traditional villages and mountain scenery.</p>
             <ul><li>Sidemen rice terraces</li><li>Village & countryside stops</li><li>Flexible East Bali itinerary</li></ul>
             <div class="card-actions">
-              <a class="card-link" href="/plan-trip.html?tour=Sidemen%20%26%20East%20Bali">View Tour →</a>
+              <a class="card-link" href="/plan-trip?tour=Sidemen%20%26%20East%20Bali">View Tour →</a>
               <div class="tbt-tour-contact-row"><a class="btn btn-wa tour-quote-contact" data-lead-source="tours_sidemen_card" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20could%20you%20please%20send%20me%20a%20quote%20for%20a%20Sidemen%20%26%20East%20Bali%20tour%3F%0A%0ATravel%20date%3A%20%0ANumber%20of%20guests%3A%20%0AHotel%20%2F%20pickup%20area%3A%20" target="_blank" rel="noopener"><svg class="tbt-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-9.5 16.5L1 23l5.7-1.5A11 11 0 1 0 12 1Zm0 20a9 9 0 0 1-4.6-1.3l-.4-.2-3.3.9.9-3.2-.2-.4A9 9 0 1 1 12 21Zm5-6.6c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.2-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-.3-.2-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.6 1.1 2.8c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.2-.2-.5-.3Z"/></svg><span>Request This Tour</span></a><a class="btn btn-book tour-quote-contact" href="mailto:booking.tbtbali@gmail.com?subject=Bali%20tour%20quote%3A%20Sidemen%20%26%20East%20Bali"><svg class="tbt-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Email Budi for a quote</span></a></div>
             </div>
           </article>
@@ -517,7 +523,7 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
     <div class="shell footer-grid">
       <div><strong>TBT Tours & Travel</strong><span>by Budi Bali Driver</span><span><a href="mailto:tbt.tours.travel@gmail.com" style="color:#c8d3dc">tbt.tours.travel@gmail.com</a></span></div>
       <p>Private Bali tours • Airport transfers • Custom trips</p>
-      <p>© <span id="year"></span> TBT Tours & Travel. <a href="/privacy.html" style="color:#c8d3dc">Privacy</a> · <a href="/booking-terms.html" style="color:#c8d3dc">Booking Terms</a></p>
+      <p>© <span id="year"></span> TBT Tours & Travel. <a class="footer-policy-link" href="/privacy">Privacy</a> · <a class="footer-policy-link" href="/booking-terms">Booking Terms</a></p>
     </div>
   </footer><script>
 const menuBtn = document.querySelector('.menu-btn');
