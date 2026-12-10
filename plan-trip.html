@@ -183,6 +183,18 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 @media(max-width:960px){.site-header .main-nav.open{background:#f8f3e9}}
 </style>
 <style id="tbt-booking-mobile-fields">.booking-card,.booking-card *{box-sizing:border-box}.booking-card{min-width:0;max-width:100%}.booking-card label,.form-two,.form-two>label{min-width:0;max-width:100%}.form-two{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-card input,.booking-card select,.booking-card textarea{box-sizing:border-box;min-width:0;max-width:100%;width:100%}.booking-card input[type="date"]{display:block;min-width:0;-webkit-appearance:none;appearance:none}@media(max-width:640px){.form-two{grid-template-columns:minmax(0,1fr);gap:4px}.booking-card{padding:clamp(18px,4vw,28px)}}</style>
+<style id="tbt-booking-handoff">
+.booking-card input,.booking-card select{border-color:#6f7e77;color:#18352c;min-height:44px;font:inherit;font-size:16px}
+.booking-card .form-note{font-size:14px;line-height:1.5;color:#42564d;text-align:left}
+.booking-card .btn{min-height:44px}
+.booking-card .form-step{margin:0 0 18px;color:#42564d;font-weight:700}
+.qr-wrap .wa-link{display:inline-flex;align-items:center;min-height:44px;color:#fffaf0;font-weight:700}
+.qr-wrap .wa-link,.footer-grid a{text-decoration:underline;text-underline-offset:.18em}
+.plan-section :is(a,button,input,select):focus-visible,.site-header :is(a,button):focus-visible,.footer-grid a:focus-visible{outline:2px solid #176b4d;outline-offset:3px}
+.plan-section .wa-link:focus-visible,.footer-grid a:focus-visible{outline-color:#ffdfa2}
+.menu-btn{min-width:44px;min-height:44px;cursor:pointer}
+@media(max-width:640px){.plan-trip-visual{display:none}.plan-trip-intro .qr-wrap{margin-top:12px}.plan-trip-intro .qr-wrap img,.plan-trip-intro .qr-instruction{display:none}.plan-grid{gap:20px}}
+</style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header" id="top">
     <div class="shell nav-wrap">
@@ -190,31 +202,33 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
         <span class="brand-mark">TBT</span>
         <span class="brand-copy"><strong>Tours & Travel</strong><small>by Budi Bali Driver</small></span>
       </a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="/tours.html">Tours</a>
+      <button class="menu-btn" type="button" aria-label="Main menu" aria-expanded="false" aria-controls="plan-main-nav">☰</button>
+      <nav class="main-nav" id="plan-main-nav" aria-label="Main navigation">
+        <a href="/tours">Tours</a>
         <a href="/bali-airport-transfers/">Transfers</a>
         <a href="/#why">Why TBT</a>
-        <a href="/plan-trip.html">Enquire with Budi</a>
+        <a href="/plan-trip">Enquire with Budi</a>
         <a href="/#contact">Contact</a>
       </nav>
       <a class="btn btn-wa nav-cta" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27d%20like%20to%20book%20a%20Bali%20tour%20or%20transfer." target="_blank" rel="noopener">WhatsApp Budi</a>
     </div>
   </header><main id="main"><section class="section plan-section" id="plan">
       <div class="shell plan-grid">
-        <div>
-          <p class="eyebrow">EMAIL BOOKING ENQUIRY</p>
+        <div class="plan-trip-intro">
+          <p class="eyebrow">BOOKING ENQUIRY</p>
           <h1 style="font-family:Playfair Display,serif;font-size:clamp(38px,4vw,56px);line-height:1.1;margin:0">Tell Budi what you need.</h1>
           <p class="lead-sm">Choose your trip details, then send your enquiry directly to Budi and the TBT booking team.</p>
           <div class="plan-trip-visual"><img src="https://tbt-bali-tours.floot.app/_cdn/static/4376b006-ba27-456b-81a1-8961316473c9.png" alt="Custom Bali day tour scenery" loading="lazy"></div>
           <div class="qr-wrap">
             <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhIAAAISAQAAAACxRhsSAAAEi0lEQVR4nO2dTW7jOBCFX40E9FIG+gA5CnWzIDeTj+IbUMsAMmoWrCqW0pnuRcdMJnhcGJZMf5CBh2L9kRbF347rP3+NAMgggwwyyCCDDDLIIKMzxMYMAHfB9YJ4F5e7iMgFkHX3+esHPwcZZPzHUFVVFFVVrVN7AZYDqhUAMClKBXRbDqDoAZsXX9u+ym8h4/syXKcVQKlTUiyKqgKLKkysXcCT36NOyfgkRlve7wLsIii3Gar1LvryZDZW1iHPQQYZv2VMqtty2EJ/vdxF5DIpym2GrPs87DnIICOGy25RADuA69OrKPYfCuw/VcoGSNmAtuRfn2xeLg98ld9CxrdnXMWCeZTbD5XnGsv7PrcXWfcZ8nybISvuLdz/+Ocgg4x3R7Onp+LpXQDcRa8XCLAcsBfA3y3nYutX+S1kfF9GjvfPrqnnpXzeBnhKKiYr430yhjLcbMraridtbgAWS5PKc8tLvYqsLVd1Z56fjFEMaBoV0A1TW9V16+a12874VKt/l/aUjIczXGtL1mtL8bfcf9y0KQd0W7Sl/alTMgYxkn+a6kz9xT4AmkRNpyFW6pSMIQzTKYBWvE+KLWo+q3sFfs/msW5KxjCG63RRtYjeV3bdAFiRHx7qN58V9E/JGMtwrWFysYZEAeB0aVNcu/RPyRjGSHGUL+XmhpoHoNH1px5HtbxARF7UKRkPZyDrLxzSludPMVOX7WE5AGtHpU7JGMHI8b4t/hYkea4090k319QSq7SnZAxjhH8amac6RRk1d/G30Y0q+6TJGMhI8X67TntMakw6mVK/R3tKxjBG8k+tCtVypUiZ/HSvzwNA/5SMUYxf9kcBLlFEDiC6VFqrVKlRqKJOyRjCSH0oXtWPzXzdxta82jN/SsZwRtRNuxKj9TS6o4vmpimfx/o+GaMZFj1p6tzzraYAIjnVNqKabB/xHGSQ8f5IS75dtp0lagX96D9NKl56Jov2lIwRjIijppycCiXavV6UOptSrvtkjGEk/7QZywic8qEoPacfOQD29ZExkJH7+qzIH4t6ncKo5k5Ur6qC9pSMUYyzPY2+0grArOiRE6YboqWK+07IGMc4d+4dOIl1ioU+evx9X3R3EqhTMh7PyPv4NkQLyhJWtIf/nkTNtVTqlIwhjNj8BHiU72ZzW3pbVO6O7nv7aE/JGMQ41U0rkA1oL+NX76HqkX8f1CkZD2ekAD85qefjeWxe70iBO6nUKRljGBFHecPp26IoAD9Toh8l7fOoUzLGME7n9qgXT6NQ+mZftO/fZ/8pGZ/B6P93ottyQJ71tR0u2c4/LXrYAb4vYsehejr1Y5+DDDLeH3aedDsxev8JKbcZCkwq5TajO6RSbjOk1Ivds7/u+ajnIIOM344c6scWvpJOmgLS4T1b/+JC/5SMz2RMqi9P/aQp+I6+XeR0CsWksj7yOcggo49f7Gnk9N809cem0zyF9pSMIYx3/o8PSYm9my+fOrlwfxQZYxn5XMkoNvXGk56N8v1R51oqdUrGEIbon+f8YVy/ym8hgwwyyCCDDDLIIOP/z/gXdvSV2GoQB98AAAAASUVORK5CYII=" alt="QR code to message Budi Bali Driver on WhatsApp" loading="lazy">
-            <div><strong>Prefer WhatsApp?</strong><p>Scan the QR code with your phone to message Budi instead.</p></div>
+            <div><strong>Prefer WhatsApp?</strong><p class="qr-instruction">Scan the QR code with your phone, or open the chat directly.</p><a class="wa-link" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27d%20like%20to%20book%20a%20Bali%20tour%20or%20transfer." target="_blank" rel="noopener noreferrer">Message Budi on WhatsApp</a></div>
           </div>
         </div>
-        <form id="waForm" class="booking-card" data-contact-method="tbt-booking">
+        <form id="waForm" class="booking-card" data-contact-method="tbt-booking" action="https://tbt-bali-tours.floot.app/book" method="get" aria-labelledby="plan-step">
+          <p class="form-step" id="plan-step">Step 1 of 2: Trip details</p>
+          <input type="hidden" name="source" value="tbt-website">
           <label>What do you need?
-            <select id="service" required>
+            <select id="service" name="tour" required>
               <option value="Private Bali driver">Private Bali driver</option>
               <option value="Ubud day tour">Ubud day tour</option>
               <option value="Uluwatu tour">Uluwatu & South Bali tour</option>
@@ -228,11 +242,11 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
             </select>
           </label>
           <div class="form-two">
-            <label>Date<input id="date" type="date"></label>
-            <label>Guests<input id="guests" type="number" min="1" max="20" placeholder="2"></label>
+            <label>Date (optional)<input id="date" name="date" type="date"></label>
+            <label>Guests<input id="guests" name="guests" type="number" min="1" max="20" step="1" value="2" required></label>
           </div>
-          <label>Pickup area
-  <select id="pickup">
+          <label>Pickup area (optional)
+  <select id="pickup" name="pickup">
     <option value="">Choose pickup area</option>
     <option value="Bali Airport (DPS)">Bali Airport (DPS)</option>
     <option value="Kuta">Kuta</option>
@@ -260,19 +274,15 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
     <option value="Other / Not sure yet">Other / Not sure yet</option>
   </select>
 </label>
-<label>Hotel / villa name or pickup details
-  <input id="pickupDetails" type="text" placeholder="Optional — e.g. hotel or villa name">
-</label>
-          <label>Places or notes<textarea id="notes" rows="4" placeholder="Tell Budi where you'd like to go..."></textarea></label>
-          <button class="btn btn-wa btn-block" type="submit">Continue to contact details</button>
-          <p class="form-note">Next, enter your name and contact details to send your request directly to the TBT booking team. No payment is required.</p>
+          <button class="btn btn-wa btn-block" type="submit" aria-describedby="handoff-note">Continue to contact details</button>
+          <p class="form-note" id="handoff-note">On the next step, enter your name, contact details, hotel or exact pickup location and any notes in TBT’s booking form. Nothing is sent to the booking team until you submit that form. No payment is required to enquire.</p>
         </form>
       </div>
     </section></main><footer class="footer">
     <div class="shell footer-grid">
       <div><strong>TBT Tours & Travel</strong><span>by Budi Bali Driver</span><span><a href="mailto:booking.tbtbali@gmail.com" style="color:#c8d3dc">booking.tbtbali@gmail.com</a></span></div>
       <p>Private Bali tours • Airport transfers • Custom trips</p>
-      <p>© <span id="year"></span> TBT Tours & Travel. <a href="/privacy.html" style="color:#c8d3dc">Privacy</a> · <a href="/booking-terms.html" style="color:#c8d3dc">Booking Terms</a></p>
+      <p>© <span id="year"></span> TBT Tours & Travel. <a href="/privacy" style="color:#c8d3dc">Privacy</a> · <a href="/booking-terms" style="color:#c8d3dc">Booking Terms</a></p>
     </div>
   </footer><script>
 const menuBtn = document.querySelector('.menu-btn');
@@ -293,23 +303,30 @@ if (menuBtn && nav) {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const waForm = document.getElementById('waForm');
-if (waForm) waForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const service = document.getElementById('service').value;
-  const date = document.getElementById('date').value;
-  const guests = document.getElementById('guests').value || '2';
-  const pickup = document.getElementById('pickup').value;
-  const pickupDetails = document.getElementById('pickupDetails').value.trim();
-  const notes = document.getElementById('notes').value.trim();
-  const params = new URLSearchParams({ tour: service, guests, source: 'tbt-website' });
-  if (date) params.set('date', date);
-  if (pickup || pickupDetails) params.set('pickup', [pickup, pickupDetails].filter(Boolean).join(' — '));
-  if (notes) params.set('message', notes);
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'booking_form_continue', { click_source: 'website_plan_trip', service, transport_type: 'beacon' });
-  }
-  window.location.href = 'https://tbt-bali-tours.floot.app/book?' + params.toString();
-});
+if (waForm) {
+  const serviceField = document.getElementById('service');
+  const pickupField = document.getElementById('pickup');
+  // Only fixed choices are passed to the separate booking form. Never add notes, exact locations or contact details here.
+  const serviceOptions = new Set(Array.from(serviceField.options, option => option.value));
+  const pickupOptions = new Set(Array.from(pickupField.options, option => option.value));
+  waForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const service = serviceField.value;
+    const date = document.getElementById('date').value;
+    const guests = document.getElementById('guests').valueAsNumber;
+    const pickup = pickupField.value;
+    if (!serviceOptions.has(service) || !Number.isInteger(guests) || guests < 1 || guests > 20) return;
+    const params = new URLSearchParams({ tour: service, guests, source: 'tbt-website' });
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) params.set('date', date);
+    if (pickup && pickupOptions.has(pickup)) params.set('pickup', pickup);
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'booking_form_continue', { click_source: 'website_plan_trip', service, transport_type: 'beacon' });
+    }
+    const bookingUrl = new URL(waForm.action);
+    bookingUrl.search = params.toString();
+    window.location.href = bookingUrl.href;
+  });
+}
 
 </script>
 <script src="/analytics-events.js?v=20261010-booking-fix"></script><script src="/trip-help.js?v=20261107-3" defer></script>
