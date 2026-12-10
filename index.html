@@ -374,6 +374,9 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 </style>
 
 <style id="tbt-trust-strip-style">
+.hero-review{margin:14px 0 0;font-size:14px;line-height:1.4}
+.hero-review a{display:inline-block;padding:6px 10px;border-radius:6px;background:#18352c;color:#fffaf0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hero-review a:focus-visible{outline:2px solid #fffaf0;outline-offset:3px}
 .tbt-trust-strip{background:#18352c;color:#fffaf0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
 .tbt-trust-strip-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:15px 0;text-align:center;font-size:13px;font-weight:700}
 @media(max-width:760px){.tbt-trust-strip-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12px;padding:13px 0}}
@@ -680,7 +683,7 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
       </nav>
       <a class="btn btn-wa nav-cta" data-lead-source="header" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27d%20like%20to%20book%20a%20Bali%20tour%20or%20transfer." target="_blank" rel="noopener">WhatsApp Budi</a>
       <a id="tbt-header-members" class="btn nav-cta" href="/members.html">Members</a>
-      <a id="tbt-header-booking-app" class="btn btn-book nav-cta" data-enquiry-form="true" data-lead-source="header_enquiry_form" href="/plan-trip.html#waForm">Book Online</a>
+      <a id="tbt-header-booking-app" class="btn btn-book nav-cta" data-enquiry-form="true" data-lead-source="header_enquiry_form" href="/plan-trip.html#waForm">Get a quote</a>
     </div>
   <!-- header-buttons-cache-bust-2026-10-01 -->
   </header><main id="main"><section class="hero" aria-label="Explore Bali with Budi at Uluwatu Temple">
@@ -693,13 +696,14 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
           <h1>Explore Bali with Budi.</h1>
           <p class="lead">Private tours, airport transfers and a day planned around you. Book directly with your friendly local driver.</p>
           <div class="hero-actions">
-            <a class="btn btn-book" href="/tours.html">Explore Tours</a>
-            <a class="btn btn-ghost" href="/plan-trip.html">Book with Budi</a>
+            <a class="btn btn-book" href="/plan-trip.html#waForm" data-enquiry-form="true" data-lead-source="hero_enquiry_form">Get a quote</a>
+            <a class="btn btn-ghost" href="/tours.html">Explore Tours</a>
           </div>
+          <p class="hero-review"><a href="https://maps.google.com/maps?cid=6387751195367336511">5.0 on Google · 10 reviews</a></p>
 </div>
       </div>
     </section>
-<section class="tbt-trust-strip" aria-label="Why travellers choose TBT"><div class="shell tbt-trust-strip-inner"><span>★ Traveller reviews</span><span>Private local drivers</span><span>Direct booking with Budi</span><span>Flexible Bali trips</span></div></section><section class="airport-quick" aria-labelledby="airport-quick-title">
+<section class="tbt-trust-strip" aria-label="Why travellers choose TBT"><div class="shell tbt-trust-strip-inner"><span>No payment to enquire</span><span>Private local drivers</span><span>Direct booking with Budi</span><span>Flexible Bali trips</span></div></section><section class="airport-quick" aria-labelledby="airport-quick-title">
   <div class="shell airport-quick-inner">
     <div><p class="eyebrow dark">LANDING IN BALI?</p><h2 id="airport-quick-title">Private airport transfers.</h2><p>Pre-book pickup or drop-off with Budi or a trusted TBT driver, with destination prices confirmed before you travel. Need a transfer between hotels or Bali areas? <a href="/bali-point-to-point-transfers/" style="text-decoration:underline;font-weight:700">Request a point-to-point transfer</a>.</p></div>
     <a class="btn btn-dark" data-lead-source="home_airport_quick" href="/bali-airport-transfers/">View Airport Transfer Prices</a>
@@ -782,7 +786,7 @@ if (waForm) waForm.addEventListener('submit', (e) => {
 });
 
 </script>
-<script src="/analytics-events.js?v=20261018-trust-cleanup"></script>
+<script src="/analytics-events.js?v=20261210-quote-labels"></script>
 <script id="tbt-hero-video-control">
 (function(){
   const video=document.querySelector('.hero-video');
