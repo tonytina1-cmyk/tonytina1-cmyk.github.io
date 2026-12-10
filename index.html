@@ -328,9 +328,6 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 </style>
 
 <style id="tbt-trust-strip-style">
-.hero-review{margin:14px 0 0;font-size:14px;line-height:1.4}
-.hero-review a{display:inline-block;padding:6px 10px;border-radius:6px;background:#18352c;color:#fffaf0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.hero-review a:focus-visible{outline:2px solid #fffaf0;outline-offset:3px}
 .tbt-trust-strip{background:#18352c;color:#fffaf0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
 .tbt-trust-strip-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:15px 0;text-align:center;font-size:13px;font-weight:700}
 @media(max-width:760px){.tbt-trust-strip-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12px;padding:13px 0}}
@@ -598,7 +595,13 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 <style id="tbt-home-polish">
 .tbt-polished-header{background:#fffaf0;border-color:#e5dcc9}
 .tbt-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;min-height:74px;gap:16px}
-.tbt-polished-header .brand{justify-self:start;min-width:0;max-width:100%}
+.tbt-brand-group{justify-self:start;min-width:0;max-width:100%;padding:7px 0}
+.tbt-polished-header .brand{justify-self:start;min-width:0;max-width:100%;width:fit-content}
+.tbt-header-reviews{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;min-height:24px;color:#245a46;font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.tbt-google-star{color:#815b24;font-size:12px}
+.tbt-polished-header:not(.tbt-show-sticky-quote) .tbt-top-quote{visibility:hidden;pointer-events:none}
+.hero-actions[data-trip-help-style="text"]{align-items:center;gap:8px 16px}
+.hero-actions[data-trip-help-style="text"]>.btn{min-height:46px}
 .tbt-primary-links{display:flex;gap:24px;align-items:center;justify-content:center}
 .tbt-primary-links a{color:#18352c;font-weight:700;font-size:14px;line-height:1.25;min-height:44px;display:flex;align-items:center}
 .tbt-primary-links a:hover,.tbt-menu-links a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -637,7 +640,10 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 @media(max-width:1050px){#services .home-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:700px){
   .tbt-topbar{grid-template-columns:minmax(0,1fr) auto auto;min-height:0;gap:0 7px;padding:8px 0 2px}
-  .tbt-polished-header .brand{grid-row:1;grid-column:1;gap:8px}
+  .tbt-brand-group{grid-row:1;grid-column:1;padding:0}
+  .tbt-polished-header .brand{gap:8px}
+  .tbt-header-reviews{font-size:11px}
+  .tbt-review-count{display:none}
   .tbt-polished-header .brand-copy{display:flex!important;min-width:0}
   .tbt-polished-header .brand-copy strong{font-size:12px;white-space:nowrap}
   .tbt-polished-header .brand-copy small{font-size:10px;white-space:nowrap}
@@ -655,10 +661,13 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 </head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header tbt-polished-header" id="top">
     <div class="shell tbt-topbar">
-      <a class="brand" href="/" aria-label="TBT Tours & Travel home">
-        <span class="brand-mark">TBT</span>
-        <span class="brand-copy"><strong>Tours & Travel</strong><small>by Budi Bali Driver</small></span>
-      </a>
+      <div class="tbt-brand-group">
+        <a class="brand" href="/" aria-label="TBT Tours & Travel home">
+          <span class="brand-mark">TBT</span>
+          <span class="brand-copy"><strong>Tours & Travel</strong><small>by Budi Bali Driver</small></span>
+        </a>
+        <a class="tbt-header-reviews" href="https://maps.google.com/maps?cid=6387751195367336511" aria-label="5.0 on Google from 10 reviews"><span class="tbt-google-star" aria-hidden="true">★</span> 5.0 on Google<span class="tbt-review-count"> · 10 reviews</span></a>
+      </div>
       <nav class="tbt-primary-links" aria-label="Main navigation">
         <a href="/tours.html">Tours</a>
         <a href="/bali-airport-transfers/">Airport Transfers</a>
@@ -683,11 +692,9 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
           <p class="eyebrow">PRIVATE BALI TOURS • CULTURE • LOCAL KNOWLEDGE</p>
           <h1>Explore Bali with Budi.</h1>
           <p class="lead">Private tours, airport transfers and a day planned around you. Book directly with your friendly local driver.</p>
-          <div class="hero-actions">
+          <div class="hero-actions" data-trip-help-style="text">
             <a class="btn btn-book" href="/plan-trip.html#waForm" data-enquiry-form="true" data-lead-source="hero_enquiry_form">Get a quote</a>
-            <a class="btn btn-ghost" href="/tours.html">Explore Tours</a>
           </div>
-          <p class="hero-review"><a href="https://maps.google.com/maps?cid=6387751195367336511">5.0 on Google · 10 reviews</a></p>
 </div>
       </div>
     </section>
@@ -746,6 +753,29 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
       <p>© <span id="year"></span> TBT Tours & Travel. <a href="/privacy.html" style="color:#c8d3dc">Privacy</a> · <a href="/booking-terms.html" style="color:#c8d3dc">Booking Terms</a></p>
     </div>
   </footer><script>
+const quoteHeader = document.querySelector('.tbt-polished-header');
+const heroQuote = document.querySelector('.hero-actions [data-lead-source="hero_enquiry_form"]');
+if (quoteHeader && heroQuote) {
+  let quoteFrame = 0;
+  const syncStickyQuote = () => {
+    quoteFrame = 0;
+    quoteHeader.classList.toggle('tbt-show-sticky-quote',
+      heroQuote.getBoundingClientRect().bottom <= quoteHeader.getBoundingClientRect().bottom);
+  };
+  const queueStickyQuote = () => {
+    if (!quoteFrame) quoteFrame = requestAnimationFrame(syncStickyQuote);
+  };
+  syncStickyQuote();
+  window.addEventListener('scroll', queueStickyQuote, {passive:true});
+  window.addEventListener('resize', queueStickyQuote);
+  window.addEventListener('pageshow', queueStickyQuote);
+  if (typeof ResizeObserver === 'function') {
+    const layoutObserver = new ResizeObserver(queueStickyQuote);
+    layoutObserver.observe(quoteHeader);
+    layoutObserver.observe(heroQuote);
+  }
+}
+
 const headerMenu = document.querySelector('.tbt-header-menu');
 if (headerMenu) {
   const summary = headerMenu.querySelector('summary');
@@ -840,7 +870,7 @@ if (waForm) waForm.addEventListener('submit', (e) => {
   new MutationObserver(removeTattooStrip).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="/trip-help.js?v=20261107-3" defer></script>
+<script src="/trip-help.js?v=20261210-inline-launch" defer></script>
 <script>window.TBT_AI_ENDPOINT='https://flat-dawntbt-bali-ai-026d.tbt-tours-travel.workers.dev/chat';</script>
 
 
