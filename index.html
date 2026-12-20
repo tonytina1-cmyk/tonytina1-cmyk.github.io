@@ -661,6 +661,20 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 #tbt-fast-boats{--muted:#52675d}
 .site-footer .footer-policy-link,footer .footer-policy-link{color:#c8d3dc;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style>
+.tbt-roster-section{padding:clamp(28px,5vw,62px) 0;background:#fffaf0}
+.tbt-roster-intro{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(23px,4vw,48px);align-items:center;padding:clamp(18px,3vw,29px);background:#fff;border:1px solid #dfd3bf;border-radius:22px}
+.tbt-roster-copy h2{line-height:1.08;letter-spacing:-.035em;margin:0 0 10px;font-size:clamp(2rem,4.3vw,3.05rem);max-width:15ch}.tbt-roster-copy .eyebrow{margin:0 0 8px}.tbt-roster-copy .lead{color:#455c51;font-size:1rem;line-height:1.55;margin:0 0 18px;max-width:44ch}
+.tbt-roster-contact{display:inline-flex;min-height:44px;align-items:center;background:#176247;color:white;border-radius:10px;padding:10px 14px;font-weight:750;text-decoration:none}.tbt-roster-contact:hover{text-decoration:underline}.tbt-roster-contact:focus-visible{outline:3px solid #176247;outline-offset:4px}
+.tbt-roster-group{margin:0;min-width:0}.tbt-roster-group img{display:block;width:100%;height:auto;border-radius:15px}
+.tbt-roster-grid{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:15px 0 4px}
+.tbt-roster-card{display:grid;grid-template-rows:auto minmax(2.4em,auto) auto;align-content:start;justify-items:center;text-align:center;padding:11px 5px;min-width:0;border-radius:13px}
+.tbt-roster-card.tbt-roster-feature{background:#eaf3ed}.tbt-roster-portrait{width:clamp(59px,9vw,82px);aspect-ratio:1;border-radius:50%;background:#d8e5dc url(/assets/home/team-1280.webp) no-repeat;background-size:670% auto;background-position:var(--x) var(--y);box-shadow:0 0 0 2px #fff,0 0 0 3px #c7dbce;margin:2px 0 10px}
+.tbt-roster-card h3{font-size:.94rem;line-height:1.2;margin:0;overflow-wrap:anywhere}.tbt-roster-role{margin:2px 0 0;font-size:.83rem;color:#405a4d}
+@media(max-width:740px){.tbt-roster-intro{grid-template-columns:1fr;gap:15px}.tbt-roster-copy h2{max-width:none}.tbt-roster-group{width:100%;max-width:380px;margin:auto}.tbt-roster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}}
+@media(max-width:420px){.tbt-roster-intro{padding:15px}.tbt-roster-copy h2{font-size:1.8rem}.tbt-roster-copy .lead{margin-bottom:12px}.tbt-roster-group{width:94%}.tbt-roster-card{padding:9px 3px}.tbt-roster-portrait{width:61px}.tbt-roster-card h3{font-size:.88rem}}
+
+</style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header tbt-polished-header" id="top">
     <div class="shell tbt-topbar">
@@ -703,7 +717,23 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
       </div>
     </section>
 <section class="tbt-trust-strip" aria-label="Why travellers choose TBT"><div class="shell tbt-trust-strip-inner"><span>No payment to enquire</span><span>Private local drivers</span><span>Direct booking with Budi</span><span>Flexible Bali trips</span></div></section>
-<section class="tbt-team" aria-labelledby="tbt-team-title"><div class="shell tbt-team-inner"><div class="tbt-team-copy"><p class="eyebrow dark">YOUR LOCAL TEAM</p><h2 id="tbt-team-title">Meet Budi and the TBT team</h2><p>Budi is your main point of contact, supported by a trusted local team for private tours and airport transfers across Bali.</p><div class="team-direct-cta"><a class="btn btn-wa" data-lead-source="meet_budi" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27m%20planning%20a%20Bali%20trip%20and%20would%20like%20your%20help." target="_blank" rel="noopener">WhatsApp Budi directly</a></div></div><div class="tbt-team-visual"><div class="tbt-team-photo-wrap"><img src="/assets/home/team-800.webp" srcset="/assets/home/team-480.webp 480w, /assets/home/team-800.webp 800w, /assets/home/team-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1208px) 54vw, 660px" alt="Six TBT team members standing together in Bali, listed left to right underneath" width="1599" height="1066" loading="lazy" decoding="async"></div><div class="tbt-team-names" aria-label="TBT team members, left to right"><div class="tbt-team-member"><strong>Ketut Darmayasa</strong><span>TBT driver</span></div><div class="tbt-team-member"><strong>Adi Susana</strong><span>TBT driver</span></div><div class="tbt-team-member"><strong>Ketut Darma</strong><span>TBT driver</span></div><div class="tbt-team-member"><strong>Kadek Yudiartawan</strong><span>TBT driver</span></div><div class="tbt-team-member"><strong>Nym Mertasaya</strong><span>TBT driver</span></div><div class="tbt-team-member"><strong>Budi</strong><span>Owner / Manager</span></div></div></div></div></section>
+<section class="tbt-roster-section" aria-labelledby="tbt-team-title"><div class="shell">
+<div class="tbt-roster-intro"><div class="tbt-roster-copy">
+<p class="eyebrow">YOUR LOCAL TEAM</p>
+<h2 id="tbt-team-title">Meet Budi and the TBT team</h2>
+<p class="lead">Budi is your main point of contact, supported by a local team of drivers for private tours and airport transfers across Bali.</p>
+<a class="tbt-roster-contact" data-lead-source="meet_budi" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20I%27m%20planning%20a%20Bali%20trip%20and%20would%20like%20your%20help." target="_blank" rel="noopener">WhatsApp Budi directly</a>
+</div>
+<figure class="tbt-roster-group"><img src="/assets/home/team-800.webp" srcset="/assets/home/team-480.webp 480w, /assets/home/team-800.webp 800w, /assets/home/team-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1208px) 54vw, 660px" alt="The six TBT team members standing together in Bali" width="1599" height="1066" loading="lazy" decoding="async"></figure></div>
+<ul class="tbt-roster-grid" aria-label="Meet the drivers">
+  <li class="tbt-roster-card tbt-roster-feature"><div class="tbt-roster-portrait" style="--x:93%;--y:39%" aria-hidden="true"></div><h3>Budi</h3><p class="tbt-roster-role">Owner / Manager</p></li>
+  <li class="tbt-roster-card"><div class="tbt-roster-portrait" style="--x:8%;--y:32%" aria-hidden="true"></div><h3>Ketut Darmayasa</h3><p class="tbt-roster-role">TBT driver</p></li>
+  <li class="tbt-roster-card"><div class="tbt-roster-portrait" style="--x:23.5%;--y:34%" aria-hidden="true"></div><h3>Adi Susana</h3><p class="tbt-roster-role">TBT driver</p></li>
+  <li class="tbt-roster-card"><div class="tbt-roster-portrait" style="--x:40.5%;--y:33.5%" aria-hidden="true"></div><h3>Ketut Darma</h3><p class="tbt-roster-role">TBT driver</p></li>
+  <li class="tbt-roster-card"><div class="tbt-roster-portrait" style="--x:57.8%;--y:33.5%" aria-hidden="true"></div><h3>Kadek Yudiartawan</h3><p class="tbt-roster-role">TBT driver</p></li>
+  <li class="tbt-roster-card"><div class="tbt-roster-portrait" style="--x:75%;--y:32%" aria-hidden="true"></div><h3>Nym Mertasaya</h3><p class="tbt-roster-role">TBT driver</p></li>
+</ul>
+</div></section>
 <section class="airport-quick" aria-labelledby="airport-quick-title">
   <div class="shell airport-quick-inner">
     <div><p class="eyebrow dark">LANDING IN BALI?</p><h2 id="airport-quick-title">Private airport transfers.</h2><p>Pre-book pickup or drop-off with Budi or a trusted TBT driver, with destination prices confirmed before you travel. Need a transfer between hotels or Bali areas? <a href="/bali-point-to-point-transfers/" style="text-decoration:underline;font-weight:700">Request a point-to-point transfer</a>.</p></div>
