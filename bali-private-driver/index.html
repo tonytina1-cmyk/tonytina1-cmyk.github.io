@@ -16,37 +16,140 @@ section{padding:30px 0;border-bottom:1px solid var(--line)}#driver-enquiry{paddi
 @media(max-width:760px){.top{align-items:flex-start}.top nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.hero{padding-top:28px}.form-fields{grid-template-columns:1fr}.driver-form{padding:18px}.send{width:100%}.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}}
 @media(max-width:420px){.top{display:block}.top nav{margin-top:12px;justify-content:flex-start}.price-grid{grid-template-columns:1fr}main{padding:0 17px 38px}}
 
-.hero .lead{font-size:18px;line-height:1.55;color:var(--muted)}.how{color:var(--muted);margin:0 0 18px}.driver-form .wide{grid-column:1/-1}.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.destinations>div{background:white;border:1px solid var(--line);padding:16px;border-radius:12px}.destinations p{margin:6px 0 0;color:var(--muted)}.more{display:flex;gap:12px 20px;flex-wrap:wrap}.more h2{width:100%}@media(max-width:760px){.destinations{grid-template-columns:1fr}}</style>
+.hero .lead{font-size:18px;line-height:1.55;color:var(--muted)}.how{color:var(--muted);margin:0 0 18px}.driver-form .wide{grid-column:1/-1}.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.destinations>div{background:white;border:1px solid var(--line);padding:16px;border-radius:12px}.destinations p{margin:6px 0 0;color:var(--muted)}.more{display:flex;gap:12px 20px;flex-wrap:wrap}.more h2{width:100%}@media(max-width:760px){.destinations{grid-template-columns:1fr}}.driver-hero{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:clamp(22px,5vw,66px);align-items:center;padding:clamp(32px,6vw,70px) 0 34px}
+.driver-intro h1{max-width:12ch;margin:0 0 13px}.driver-intro .lead{max-width:32rem}
+.driver-rates{background:#fff;border:1px solid #cbd8cf;border-radius:21px;box-shadow:0 16px 40px rgba(24,53,44,.07);padding:clamp(15px,2.6vw,25px)}
+.driver-rate-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:12px;background:#eaf3ed;overflow:hidden}
+.driver-rate{padding:12px 11px 13px;display:flex;flex-direction:column;justify-content:flex-end}
+.driver-rate+ .driver-rate{border-inline-start:1px solid #ccdcd0}
+.driver-rate span{color:#34584a;font-size:.875rem;line-height:1.3;font-weight:650}
+.driver-rate strong{color:var(--ink);font-size:clamp(1.22rem,3.5vw,1.7rem);line-height:1.2;letter-spacing:-.023em;margin-top:5px;white-space:nowrap}
+.driver-rates .driver-includes{font-size:1rem;line-height:1.47;margin:14px 0;color:var(--ink)}
+.driver-email{font-size:.9rem;font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+.driver-email:focus-visible,.detailed-driver>summary:focus-visible{outline:3px solid #176247;outline-offset:3px}
+.detailed-driver>summary{color:var(--green);margin-bottom:0;font-size:1.02rem}
+.detailed-driver[open]>summary{margin-bottom:14px}
+@media(max-width:760px){.driver-hero{grid-template-columns:1fr;gap:16px;padding:20px 0 22px}.driver-intro .eyebrow{margin-bottom:7px}.driver-intro h1{font-size:clamp(1.9rem,8.1vw,2.6rem);max-width:unset;margin:0 0 8px}.driver-intro .lead{font-size:1rem;line-height:1.4}.driver-rates{border-radius:16px}}
+@media(max-width:420px){.top{padding:12px 17px}.top nav{margin-top:4px}}
+
+#driver-enquiry{scroll-margin-top:24px}
+#driver-enquiry [hidden]{display:none}
+#quote-title:focus,#quote-review-title:focus{outline:none}
+#quote-review-title{margin:0 0 8px;font-size:1.3rem}
+#driver-enquiry input,#driver-enquiry select,#driver-enquiry textarea{max-width:100%;min-width:0;font-size:1rem}
+#driver-enquiry .form-fields label{min-width:0}
+.quote-optional{font-weight:400;color:var(--muted)}
+.quote-message{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f7f3;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 16px}
+.quote-actions{display:flex;gap:10px;flex-wrap:wrap}
+.quote-actions>*{min-height:48px}
+.quote-edit{background:#fff;color:var(--green);border:1px solid #9db6aa;padding:10px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+#driver-enquiry :is(a,button,input,select,textarea):focus-visible{outline:3px solid #176247;outline-offset:3px}
+@media(max-width:480px){.quote-actions>*{width:100%;text-align:center}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://www.tbtbalitours.com/bali-private-driver/#service","name":"Bali Private Driver & Custom Tours","serviceType":"Private Bali driver and custom day tours","provider":{"@id":"https://www.tbtbalitours.com/#business","name":"TBT Tours & Travel by Budi Bali Driver"},"areaServed":{"@type":"AdministrativeArea","name":"Bali, Indonesia"},"url":"https://www.tbtbalitours.com/bali-private-driver/","description":"Flexible private Bali touring with Budi Bali Driver, custom itineraries, local recommendations and direct WhatsApp booking."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I hire a private driver for a custom Bali day tour?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell Budi the places you would like to visit and he can help organise a practical route around your interests and available time."}},{"@type":"Question","name":"Can Budi pick us up from our hotel or villa?","acceptedAnswer":{"@type":"Answer","text":"Pickup can be arranged from many popular Bali areas. Send your hotel or villa location on WhatsApp so Budi can confirm the plan."}},{"@type":"Question","name":"Do we have to follow a fixed itinerary?","acceptedAnswer":{"@type":"Answer","text":"No. Private touring is flexible. You can choose your preferred stops, ask for suggestions and adjust the day where practical."}},{"@type":"Question","name":"What areas of Bali can we visit with a private driver?","acceptedAnswer":{"@type":"Answer","text":"Trips can be planned around Ubud and Central Bali, Mount Batur and Kintamani, waterfalls, temples, beaches, Uluwatu and other areas across Bali depending on your pickup point and available time."}},{"@type":"Question","name":"How do I book Budi as a Bali private driver?","acceptedAnswer":{"@type":"Answer","text":"Send Budi a WhatsApp message with your date, pickup location, group size and the places you want to visit."}}]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TBT Bali Tours","item":"https://www.tbtbalitours.com/"},{"@type":"ListItem","position":2,"name":"Bali Private Driver","item":"https://www.tbtbalitours.com/bali-private-driver/"}]}</script>
 
 </head><body>
 <header><div class="top"><a class="brand" href="/">TBT Tours &amp; Travel <small>by Budi Bali Driver</small></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/tours">Tours</a><a href="/bali-airport-transfers/">Transfers</a></nav></div></header>
 <main>
-<section class="hero"><p class="eyebrow">PRIVATE BALI DRIVER · FLEXIBLE DAY TOURS</p><h1>Explore Bali with your own private driver</h1><p class="lead">Choose the places you want to see, or ask Budi to suggest a route. Private day tours with hotel or villa pickup, planned around your interests.</p></section>
-<section id="driver-enquiry" class="driver-enquiry"><h2>Request your private driver</h2><p class="how"><strong>How it works:</strong> Fill in your details → Send via WhatsApp → Budi confirms your plan and price.</p>
-<form id="private-driver-form" class="driver-form"><div class="form-fields">
-<label>Your name<input name="guest" autocomplete="name" placeholder="Your full name" maxlength="100" required></label>
-<label>Preferred tour date<input name="date" type="date" required></label>
-<label>Number of guests<input name="guests" type="number" min="1" max="50" value="2" required></label>
-<label>Pickup area<input name="area" placeholder="e.g. Ubud, Seminyak, Sanur" maxlength="120" required></label>
-<label class="wide">Hotel or villa name<input name="hotel" placeholder="Accommodation name (if known)" maxlength="150"></label>
-<label class="wide">Where would you like to go?<select name="route" required><option value="">Choose an area or custom tour</option><option>Ubud & Central Bali</option><option>Mount Batur & Kintamani</option><option>South Bali & Uluwatu</option><option>East Bali</option><option>Custom tour / not sure yet</option></select></label>
-<label class="wide">Places to visit or special requests<textarea name="notes" rows="3" maxlength="700" placeholder="Tell Budi what you would love to see, or ask for suggestions"></textarea></label>
-</div><button class="btn send" type="submit">Send Enquiry to Budi on WhatsApp</button><p class="small">Your details will open in WhatsApp ready to send. Budi will confirm availability and the fare. No payment required to enquire.</p></form></section>
+<section class="hero driver-hero" aria-labelledby="driver-title">
+  <div class="driver-intro">
+    <p class="eyebrow">PRIVATE BALI DRIVER</p>
+    <h1 id="driver-title">A private Bali driver, at your pace</h1>
+    <p class="lead">Pick your own stops or ask Budi to suggest a route. No fixed group itinerary.</p>
+  </div>
+  <div class="driver-rates" aria-label="Private driver guide rates">
+    <div class="driver-rate-pair">
+      <div class="driver-rate"><span>Half-day</span><strong>Rp500,000</strong></div>
+      <div class="driver-rate"><span>Full-day · up to 10 hours</span><strong>Rp800,000</strong></div>
+    </div>
+    <p class="driver-includes"><strong>Included:</strong> Suzuki van, driver, petrol, parking and cold bottled water.</p>
+    <a class="driver-email" href="/plan-trip">Prefer email? Use the enquiry form</a>
+  </div>
+</section>
+<section id="driver-enquiry" class="driver-enquiry" aria-labelledby="quote-title">
+  <h2 id="quote-title" tabindex="-1">Get a quote from Budi</h2>
+  <noscript><p><a href="/plan-trip">Use the email enquiry form</a> to request your quote.</p></noscript>
+  <form id="private-driver-form" class="driver-form" hidden>
+    <p class="how">Add your trip details, then review your message before opening WhatsApp. Budi will confirm availability and the total price.</p>
+    <div class="form-fields">
+      <label>Tour date<input name="date" type="date" required></label>
+      <label>Pickup area<input name="area" maxlength="120" placeholder="e.g. Ubud or your hotel name" required></label>
+      <label>Group size<input name="guests" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 4" required></label>
+      <label>Tour length<select name="duration" required><option value="">Select a tour length</option><option value="Half-day">Half-day</option><option value="Full-day (up to 10 hours)">Full-day (up to 10 hours)</option></select></label>
+      <label class="wide">Places to visit <span class="quote-optional">(optional)</span><textarea name="stops" rows="2" maxlength="350" placeholder="Leave blank if you’d like suggestions"></textarea></label>
+    </div>
+    <button class="btn send" type="submit">Review your message</button>
+  </form>
+  <div id="quote-review" class="driver-form" hidden>
+    <h3 id="quote-review-title" tabindex="-1">Review your message</h3>
+    <p class="how">Nothing has been sent. You’ll tap Send in WhatsApp.</p>
+    <pre id="quote-message" class="quote-message"></pre>
+    <div class="quote-actions">
+      <button id="quote-whatsapp" class="btn" type="button">Open WhatsApp</button>
+      <button id="quote-edit" class="quote-edit" type="button">Edit details</button>
+    </div>
+  </div>
+</section>
 <section><h2>Choose your Bali experience</h2><div class="destinations"><div><strong>Ubud & Central Bali</strong><p>Rice terraces, waterfalls, temples and villages.</p></div><div><strong>Mount Batur & Kintamani</strong><p>Volcano views, highlands and scenic stops.</p></div><div><strong>South Bali & Uluwatu</strong><p>Beaches, cliff views, temples and sunsets.</p></div><div><strong>Your own custom route</strong><p>Tell Budi your ideas and plan a realistic day together.</p></div></div><p class="small">Travel in your own private vehicle with a flexible itinerary. Pickup can be arranged from many Bali hotels and villas.</p></section>
-<section class="faq"><h2>Common questions</h2><details><summary>Can we choose our own stops?</summary><p>Yes. Share your ideas with Budi and he can help plan a sensible route for the day.</p></details><details><summary>Can you pick us up from our hotel or villa?</summary><p>Pickup can be arranged from many popular Bali areas. Include your accommodation in the enquiry.</p></details><details><summary>Do we have to follow a fixed itinerary?</summary><p>No. Private touring is flexible, with timing and stops agreed in advance and adjusted where practical.</p></details><details><summary>What will the day cost?</summary><p>Budi will confirm the total fare after reviewing your pickup location, group size and itinerary.</p></details></section>
+<section class="faq"><h2>Common questions</h2><details><summary>Can we choose our own stops?</summary><p>Yes. Share your ideas with Budi and he can help plan a sensible route for the day.</p></details><details><summary>Can you pick us up from our hotel or villa?</summary><p>Pickup can be arranged from many popular Bali areas. Include your accommodation in the enquiry.</p></details><details><summary>Do we have to follow a fixed itinerary?</summary><p>No. Private touring is flexible, with timing and stops agreed in advance and adjusted where practical.</p></details><details><summary>What will the day cost?</summary><p>Our guide rates are Rp500,000 for a half-day and Rp800,000 for a full day of up to 10 hours. Budi confirms the total after reviewing your pickup area, group size and itinerary.</p></details></section>
 <section class="more"><h2>Explore more Bali tours</h2><a href="/ubud-day-tour/">Ubud Day Tour</a><a href="/kintamani-mount-batur-tour/">Kintamani & Mount Batur</a><a href="/custom-bali-tours/">Custom Bali Tours</a><a href="/bali-airport-transfers/">Airport Transfers</a><a href="/nuanu-creative-city-tanah-lot-tour/">Nuanu & Tanah Lot</a></section>
 </main><footer><strong>TBT Tours & Travel by Budi Bali Driver</strong><p><a href="mailto:tbt.tours.travel@gmail.com">tbt.tours.travel@gmail.com</a></p></footer><script src="/analytics-events.js"></script><script>
-document.getElementById('private-driver-form').addEventListener('submit',function(e){
-e.preventDefault();if(!this.reportValidity())return;
-const data=new FormData(this),v=k=>String(data.get(k)||'').trim();
-const lines=['Hi Budi, I would like a private Bali driver quote.','',
-'Name: '+v('guest'),'Tour date: '+v('date'),'Guests: '+v('guests'),
-'Pickup area: '+v('area'),'Hotel / villa: '+(v('hotel')||'Not confirmed'),
-'Preferred tour: '+v('route'),'Places / requests: '+(v('notes')||'Please suggest a route'),
-'','Please confirm availability and total price. Thank you!'];
-window.location.href='https://wa.me/6285738148276?text='+encodeURIComponent(lines.join(String.fromCharCode(10)));
-});
+(() => {
+  const form = document.getElementById('private-driver-form');
+  const review = document.getElementById('quote-review');
+  const open = document.getElementById('quote-whatsapp');
+  let whatsappMessage = '';
+  const area = form.elements.namedItem('area');
+  const date = form.elements.namedItem('date');
+  const today = Object.fromEntries(new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Makassar', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date()).map(({type,value}) => [type,value]));
+  date.min = [today.year, today.month, today.day].join('-');
+  area.addEventListener('input', () => area.setCustomValidity(''));
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const details = new FormData(form);
+    const get = (name) => String(details.get(name) || '').trim();
+    area.setCustomValidity(get('area') ? '' : 'Enter a pickup area or hotel.');
+    if (!form.reportValidity()) return;
+    const readableDate = new Intl.DateTimeFormat('en-AU', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+    }).format(new Date(get('date') + 'T12:00:00Z'));
+    const lines = [
+      'Hi Budi, I’d like a quote for a private Bali driver.', '',
+      'Tour date: ' + readableDate, 'Pickup area: ' + get('area'),
+      'Group size: ' + get('guests'), 'Tour length: ' + get('duration')
+    ];
+    if (get('stops')) lines.push('Places to visit: ' + get('stops'));
+    lines.push('', 'Please confirm availability and the total price. Thanks!');
+    const message = lines.join('\n');
+    document.getElementById('quote-message').textContent = message;
+    whatsappMessage = message;
+    form.hidden = true;
+    review.hidden = false;
+    document.getElementById('quote-review-title').focus();
+  });
+  open.addEventListener('click', () => {
+    if (!whatsappMessage) return;
+    const url = new URL('https://wa.me/6285738148276');
+    url.searchParams.set('text', whatsappMessage);
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', {
+        page_path: window.location.pathname, transport_type: 'beacon',
+        click_source: 'private_driver_quote_review', link_text: 'Open WhatsApp'
+      });
+    } finally {
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    }
+  });
+  document.getElementById('quote-edit').addEventListener('click', () => {
+    whatsappMessage = '';
+    review.hidden = true;
+    form.hidden = false;
+    date.focus();
+  });
+  form.hidden = false;
+})();
 </script><script src="/trip-help.js?v=20261107-3" defer></script>
 </body></html>
