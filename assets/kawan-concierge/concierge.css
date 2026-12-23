@@ -177,3 +177,10 @@
 .kawan-cameo[data-long-peek]{--peek-duration:8s}
 #kawan-float .kawan-float-label{gap:2px;padding:8px 13px;line-height:1.2;text-align:center}
 #kawan-float .kawan-float-label small{font-size:.68rem;font-weight:500;color:#e6f5ed;line-height:1.2}
+
+/* In-page concierge entry points, with no persistent floating button. */
+.kawan-section-trigger{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:9px 14px;margin:8px 0 16px;border:1px solid #b9cdbf;border-radius:12px;background:#f1f6f0;color:#176b4d;font:700 .9rem/1.25 system-ui,sans-serif;text-align:left;cursor:pointer}
+.kawan-section-trigger small{font-size:.72rem;color:#52675d;font-weight:500}
+.kawan-section-trigger:hover{background:#e4eee5}
+.kawan-section-trigger:focus-visible{outline:3px solid #176b4d;outline-offset:3px}
+.center-head .kawan-section-trigger{align-items:center;text-align:center}
