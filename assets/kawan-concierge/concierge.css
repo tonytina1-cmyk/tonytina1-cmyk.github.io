@@ -1,0 +1,166 @@
+.kawan{margin:20px 0 24px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#f8f3e9}.kawan [hidden]{display:none!important}.kawan h2{font-size:23px;margin:0 0 3px}.kawan p{margin:0}.kawan-intro,.kawan-welcome,.kawan-compose{display:flex;gap:12px;align-items:center}.kawan-intro{justify-content:space-between;flex-wrap:wrap}.kawan-intro p,.kawan-small{color:var(--muted);font-size:.875rem}.kawan button,.kawan a{touch-action:manipulation}.kawan-outline{background:white;border:1px solid #a4b8aa;border-radius:10px;color:var(--ink);font:700 .9rem/1.25 system-ui,sans-serif;padding:10px 12px;min-height:44px;cursor:pointer}.kawan :focus-visible{outline:3px solid #176b4d;outline-offset:3px}.kawan-welcome{margin:15px 0 10px}.kawan-welcome p{font-weight:700;margin-bottom:6px}.kawan-welcome img{object-fit:contain;flex:none}.kawan-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.kawan-suggestions button,.kawan-compose input{min-width:0}.kawan #kawan-messages:empty{display:none}.kawan #kawan-messages{overflow:auto;max-height:17rem;margin-bottom:12px;overscroll-behavior:contain}.kawan .kawan-msg{background:white;padding:10px 12px;margin:0 0 6px;border-radius:10px;overflow-wrap:anywhere}.kawan .kawan-you{background:#e9f2ec}.kawan label{font-weight:700;font-size:.9rem}.kawan-compose{margin:5px 0 0;align-items:stretch}.kawan-compose input{flex:1 1 auto;width:100%;padding:10px;border:1px solid #a4b8aa;border-radius:10px;background:white;color:var(--ink);font:inherit}.kawan-compose button{flex:none}.kawan-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.kawan #kawan-draft,.kawan #kawan-reset{margin-top:12px}.kawan #kawan-draft-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:white;border-radius:8px;padding:10px}.kawan #kawan-draft summary{min-height:44px;align-content:center}.kawan #kawan-whatsapp{max-width:100%;text-align:center}
+@media(max-width:420px){.kawan{padding:14px}.kawan-compose button{padding-inline:13px}}
+.kawan-actor{width:104px;height:158px;flex:0 0 104px;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:#fffaf0}.kawan-welcome .kawan-actor img{width:100%;height:100%;object-fit:contain;object-position:bottom}.kawan-voice-controls{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.kawan-welcome .kawan-small{font-weight:400;margin:0}.kawan .kawan-voice-caption{font-size:.87rem;color:#18352c;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--green);background:#fff}.kawan-actor[data-pose="thinking"] img{animation:kawan-listens .25s ease-out}@keyframes kawan-listens{50%{transform:translateY(3px) rotate(-2deg)}}@media(prefers-reduced-motion:reduce){.kawan-actor img{animation:none!important}}
+.kawan-float[hidden]{display:none!important}.kawan-float{position:fixed;z-index:5;right:max(13px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));isolation:isolate;display:grid;justify-items:center;align-items:end;min-height:44px;width:max-content;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;color:#fff;font:750 .9rem/1.1 system-ui,sans-serif}.kawan-float.kawan-parked{visibility:hidden;pointer-events:none}.kawan-float:focus-visible{outline:3px solid #176b4d;outline-offset:4px;border-radius:17px}.kawan-peek{height:53px;width:73px;overflow:hidden;display:grid;place-items:end center;margin-bottom:-7px;pointer-events:none;transform-origin:bottom center}.kawan-peek img{width:73px;height:55px;object-fit:contain;object-position:bottom}.kawan-float[data-peeking] .kawan-peek img{animation:kawan-hello .92s cubic-bezier(.17,.67,.29,1) both}.kawan-float-label{background:#155940;color:white;border:1px solid #0d4530;min-height:44px;padding:12px 14px;display:grid;place-items:center;border-radius:16px;box-shadow:0 3px 14px #10281d34}.kawan-float:hover .kawan-float-label{background:#104b36}.kawan{scroll-margin-top:12px}@keyframes kawan-hello{0%,12%{transform:translateY(100%) rotate(-6deg)}70%{transform:translateY(-3px) rotate(2deg)}100%{transform:translateY(0) rotate(0)}}@media(prefers-reduced-motion:reduce){.kawan-peek img{animation:none!important}}
+
+#kawan-airport[hidden]{display:none!important}.kawan{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:16px 0 25px}.kawan-welcome{gap:18px;align-items:center}.kawan-actor{display:flex;align-items:flex-end;justify-content:center;width:116px;height:202px;flex:0 0 116px;background:none;border-radius:0;overflow:visible}.kawan-welcome .kawan-actor img{display:block;flex:none;width:116px;height:202px;max-height:100%;object-fit:contain;object-position:center bottom}.kawan-float{gap:6px}.kawan-peek{height:116px;width:76px;margin:0}.kawan-peek img{width:76px;height:116px;pointer-events:none}.kawan-float-label{white-space:nowrap}.kawan-float[data-peeking] .kawan-peek img{animation:kawan-hello .92s cubic-bezier(.17,.67,.29,1) both}@media(max-width:420px){.kawan-welcome{gap:12px}.kawan-actor{flex-basis:86px;width:86px;height:158px}.kawan-welcome .kawan-actor img{width:86px;height:158px}.kawan-peek,.kawan-peek img{height:91px;width:61px}}@media(prefers-reduced-motion:reduce){.kawan-float[data-peeking] .kawan-peek img{animation:none!important}}
+/* The character lingers at the edge; the eyelids animate independently. */
+/* Keep the neck pivot at the physical edge so Kawan leans into the page. */
+.kawan-cameo[hidden]{display:none!important}
+.kawan-cameo{position:fixed;z-index:4;pointer-events:none;width:clamp(112px,12vw,152px);height:clamp(108px,12.4vw,155px);overflow:hidden;--peek-duration:3.3s;--mirror:1;--pivot:0% 78%}
+.peek-turn{position:relative;width:100%;height:100%;transform-origin:var(--pivot);animation:kawan-edge-peek var(--peek-duration) both;will-change:transform}
+.peek-frame{position:absolute;inset:0;display:none;transform:scaleX(var(--mirror))}
+.peek-art{position:absolute;width:100%}
+.peek-frame[data-pose=side] .peek-art{left:0;bottom:0;height:100%;width:auto;aspect-ratio:199/390}
+.peek-frame[data-pose=top] .peek-art{top:0;aspect-ratio:390/302}
+.peek-frame[data-pose=bottom] .peek-art{bottom:0;aspect-ratio:390/343}
+.peek-art img,.peek-lids{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kawan-cameo:is([data-side=left],[data-side=right]) .peek-frame[data-pose=side],.kawan-cameo[data-side=top] .peek-frame[data-pose=top],.kawan-cameo[data-side=bottom] .peek-frame[data-pose=bottom]{display:block}
+.kawan-cameo[data-side=left]{left:0;top:24%;height:clamp(144px,14.5vw,178px);--hidden-x:-110%;--hidden-y:13%;--peek-x:-26%;--peek-y:5%;--settle-x:-3%;--settle-y:0%;--lean-angle:-7deg;--return-angle:-6deg}
+.kawan-cameo[data-side=right]{right:0;top:39%;height:clamp(144px,14.5vw,178px);--mirror:-1;--pivot:100% 78%;--hidden-x:110%;--hidden-y:13%;--peek-x:26%;--peek-y:5%;--settle-x:3%;--settle-y:0%;--lean-angle:7deg;--return-angle:6deg}
+.kawan-cameo[data-side=top]{top:0;left:min(63%,calc(100% - clamp(112px,12vw,152px)));--pivot:52% 0%;--hidden-x:-5%;--hidden-y:-115%;--peek-x:-2%;--peek-y:-26%;--settle-x:0%;--settle-y:-3%;--lean-angle:-6deg;--return-angle:6deg}
+.kawan-cameo[data-side=bottom]{bottom:0;left:30%;--pivot:52% 100%;--hidden-x:-5%;--hidden-y:115%;--peek-x:-2%;--peek-y:26%;--settle-x:0%;--settle-y:3%;--lean-angle:-6deg;--return-angle:6deg}
+@keyframes kawan-edge-peek{
+  0%,4%{transform:translate(var(--hidden-x),var(--hidden-y)) rotate(var(--lean-angle));animation-timing-function:cubic-bezier(.28,.1,.31,1)}
+  12%{transform:translate(var(--peek-x),var(--peek-y)) rotate(var(--lean-angle));animation-timing-function:cubic-bezier(.2,.7,.28,1)}
+  19%{transform:translate(var(--settle-x),var(--settle-y)) rotate(0);animation-timing-function:ease-out}
+  25%,75%{transform:translate(0,0) rotate(0);animation-timing-function:ease-in}
+  89%{transform:translate(var(--peek-x),var(--peek-y)) rotate(var(--return-angle));animation-timing-function:cubic-bezier(.53,.06,.74,.57)}
+  100%{transform:translate(var(--hidden-x),var(--hidden-y)) rotate(var(--return-angle))}
+}
+.peek-lids{opacity:0;animation:kawan-blink var(--peek-duration) linear both}
+@keyframes kawan-blink{0%,44%{opacity:0}45.5%,48%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.kawan-cameo{display:none!important}}
+.kawan-peek-hello[hidden]{display:none!important}
+.kawan-peek-hello{position:fixed;z-index:4;pointer-events:auto;cursor:pointer;touch-action:manipulation;text-align:left;min-height:44px;margin:0;max-width:min(220px,62vw);padding:8px 12px;border:1px solid #d7c6a9;border-radius:14px;background:#fffaf0;color:#18352c;font:700 .875rem/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #16342419;animation:kawan-hello-line 8s ease both}
+.kawan-peek-hello strong{display:block;margin-top:3px;color:#185e48;text-decoration:underline;text-underline-offset:.18em}
+.kawan-peek-hello:focus-visible{outline:3px solid #176b4d;outline-offset:3px}
+.kawan-peek-hello[data-speech-stage]{pointer-events:none;cursor:default}
+.kawan-peek-hello[data-speech-stage] strong{display:none}
+.kawan-peek-hello[data-side=left]{top:calc(24% + 15px);left:clamp(82px,8vw,112px)}
+.kawan-peek-hello[data-side=right]{top:calc(39% + 15px);right:clamp(82px,8vw,112px)}
+.kawan-peek-hello[data-side=top]{top:clamp(105px,12vw,140px);right:12%}
+.kawan-peek-hello[data-side=bottom]{bottom:clamp(105px,12vw,141px);left:23%}
+@keyframes kawan-hello-line{0%,3%{opacity:0;transform:translateY(3px)}7%,86%{opacity:1;transform:translateY(0)}95%,100%{opacity:0;transform:translateY(2px)}}
+.kawan-cameo[data-long-peek]{--peek-duration:8s}
+.kawan-cameo[data-long-peek] .peek-turn{animation-name:kawan-welcome-peek}
+@keyframes kawan-welcome-peek{
+  0%{transform:translate(var(--hidden-x),var(--hidden-y)) rotate(var(--lean-angle));animation-timing-function:cubic-bezier(.15,.64,.3,1)}
+  4%{transform:translate(var(--peek-x),var(--peek-y)) rotate(var(--lean-angle));animation-timing-function:ease-out}
+  8%,83%{transform:translate(0,0) rotate(0);animation-timing-function:ease-in}
+  89%{transform:translate(var(--peek-x),var(--peek-y)) rotate(var(--return-angle));animation-timing-function:cubic-bezier(.53,.06,.74,.57)}
+  100%{transform:translate(var(--hidden-x),var(--hidden-y)) rotate(var(--return-angle))}
+}
+.kawan-cameo[data-arrival-complete]:is([data-speech-stage=speaking],[data-speech-stage=eye-contact]) .peek-turn{animation:none;transform:translate(0,0)}
+.kawan-cameo:is([data-speech-stage=speaking],[data-speech-stage=eye-contact]) .peek-lids{animation:kawan-voice-blink 1.6s linear both}
+@keyframes kawan-voice-blink{0%,67%{opacity:0}71%,74%{opacity:1}79%,100%{opacity:0}}
+.kawan-cameo[data-speech-stage=retreat] .peek-turn{animation:kawan-voiced-retreat .58s both}
+.kawan-cameo[data-speech-stage=retreat] .peek-lids{animation:none}
+@keyframes kawan-voiced-retreat{
+  0%{transform:translate(0,0);animation-timing-function:ease-in}
+  48%{transform:translate(var(--peek-x),var(--peek-y)) rotate(var(--return-angle));animation-timing-function:cubic-bezier(.48,.15,.78,.7)}
+  100%{transform:translate(var(--hidden-x),var(--hidden-y)) rotate(var(--return-angle))}
+}
+.kawan-peek-hello:is([data-speech-stage=speaking],[data-speech-stage=eye-contact]){animation:none;opacity:1;transform:none}
+.kawan-peek-hello[data-speech-stage=retreat]{animation:kawan-voiced-caption-out .56s ease both}
+@keyframes kawan-voiced-caption-out{0%{opacity:1}78%,100%{opacity:0;transform:translateY(2px)}}
+.peek-mouth{position:absolute;left:26.13065%;top:52.5641%;width:34.17085%;height:15.1282%;pointer-events:none}
+.peek-mouth[hidden]{display:none!important}
+.kawan-peek-tap{position:absolute;inset:0;pointer-events:auto;cursor:pointer;background:transparent;border:0;padding:0;border-radius:14px}
+.kawan-peek-tap:focus-visible{outline:3px solid #18674f;outline-offset:-4px;box-shadow:inset 0 0 0 6px #fffaf0}
+@media(prefers-reduced-motion:reduce){.kawan-peek-hello{display:none!important}}
+
+/* One scroll area keeps the speaker, controls and quote action in view. */
+.kawan#kawan-airport{position:fixed;z-index:10;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--kawan-keyboard,0px));display:flex;flex-direction:column;width:min(550px,calc(100vw - 40px));max-height:min(86dvh,calc(var(--kawan-view-height,100dvh) - 28px));box-sizing:border-box;overflow:hidden;margin:0;padding:0;background:#fff;border:1px solid #d5e0d8;border-radius:20px;box-shadow:0 18px 52px #12392a2d}
+.kawan#kawan-airport[hidden]{display:none!important}
+.kawan#kawan-airport[data-edge=left]{left:max(20px,env(safe-area-inset-left));right:auto}
+.kawan .kawan-intro{flex:0 0 auto;background:#153c32;color:#fff;padding:12px 15px 13px 17px;flex-wrap:nowrap;gap:9px}
+.kawan .kawan-intro h2{font-size:1.14rem;line-height:1.25;margin:2px 0 0;color:inherit}
+.kawan .kawan-intro .kawan-brand{color:#dcf0e6;font-size:.75rem;letter-spacing:.065em;text-transform:uppercase;font-weight:700}
+.kawan #kawan-open{display:grid;place-items:center;flex:none;width:44px;min-height:44px;padding:0;color:#fff;background:#ffffff14;border:1px solid #ffffff3b;border-radius:50%;font-size:1.35rem;line-height:1}
+.kawan #kawan-open:hover{background:#ffffff26}
+.kawan #kawan-open:focus-visible{outline-color:#fff}
+.kawan #kawan-panel{display:flex;flex:1 1 auto;min-height:0;flex-direction:column}
+.kawan .kawan-welcome{flex:0 0 auto;gap:12px;margin:0;padding:10px 16px 8px;background:#f5f8f4;border-bottom:1px solid #e1e9e1}
+/* Frame the existing animation on Kawan’s face without moving the chat or controls. */
+.kawan .kawan-welcome{--kawan-portrait-w:150px;--kawan-portrait-h:187px;--kawan-portrait-art:160px}
+.kawan .kawan-welcome-copy{flex:1 1 0;min-width:0}
+.kawan .kawan-welcome .kawan-actor{position:relative;display:block;width:var(--kawan-portrait-w);height:var(--kawan-portrait-h);flex:0 0 var(--kawan-portrait-w);overflow:hidden;background:none;border-radius:0}
+.kawan .kawan-welcome .kawan-actor img{position:absolute;top:0;left:50%;width:var(--kawan-portrait-art);height:auto;max-width:none;max-height:none;transform:translateX(-50%);object-fit:initial;object-position:initial}
+.kawan .kawan-welcome .kawan-actor{mask-image:linear-gradient(#000 92%,transparent)}
+@media(min-width:620px){.kawan .kawan-welcome{gap:16px}}
+@media(max-width:540px){
+  .kawan .kawan-welcome{--kawan-portrait-w:106px;--kawan-portrait-h:139px;--kawan-portrait-art:121px;gap:10px;padding-inline:12px}
+}
+@media(max-height:620px){
+  .kawan .kawan-welcome{--kawan-portrait-w:93px;--kawan-portrait-h:119px;--kawan-portrait-art:105px;gap:10px;padding-inline:12px}
+}
+@media(max-width:350px){
+  .kawan .kawan-welcome{--kawan-portrait-w:85px;--kawan-portrait-h:112px;--kawan-portrait-art:99px}
+}
+
+.kawan .kawan-welcome p{font-size:1rem;line-height:1.35;margin:0}
+.kawan .kawan-voice-controls{margin:2px 0 0;gap:1px 10px}
+.kawan .kawan-voice-controls .kawan-outline{padding:0 2px;font-size:.86rem;color:#205b48;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.kawan .kawan-voice-controls .kawan-outline:hover{color:#103c2f}
+.kawan #kawan-content{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:12px 16px 10px}
+.kawan .kawan-suggestions{margin:0 0 10px;gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kawan .kawan-suggestions button,.kawan .kawan-fares button{border:1px solid #dbe7dd;background:#f1f6f0;font-size:.89rem;font-weight:650;padding:6px 4px;line-height:1.2}
+.kawan .kawan-suggestions button:hover,.kawan .kawan-fares button:hover,.kawan .kawan-suggestions button[aria-expanded=true]{background:#dfeee3;border-color:#c2d9cb}
+.kawan .kawan-fares{padding:8px 10px;border:1px solid #e0e8df;border-radius:10px;background:#fbfdf9;margin-bottom:10px}
+.kawan .kawan-fares p{font-size:.9rem;font-weight:650;margin-bottom:5px}
+.kawan .kawan-fares div{display:flex;flex-wrap:wrap;gap:5px}
+.kawan .kawan-fares button{padding:6px 9px}
+.kawan #kawan-messages{max-height:none;overflow:visible;margin:8px 0 11px;display:flex;flex-direction:column;gap:8px}
+.kawan .kawan-msg{font-size:.96rem;line-height:1.5;background:#f5f7f3;border-radius:12px 12px 12px 4px;margin:0;padding:10px 12px}
+.kawan .kawan-you{align-self:flex-end;max-width:92%;background:#edf4ef;border-radius:12px 12px 4px 12px}
+.kawan .kawan-msg strong{display:block;margin-bottom:2px;color:#426254;font-size:.78rem;line-height:1.15}
+.kawan .kawan-switch-choice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.kawan .kawan-switch-choice button{min-height:44px;text-align:left;padding:6px 12px;background:#eef5ef;border-color:#bfd3c4}
+.kawan #kawan-next-replies{margin:0 0 8px}.kawan #kawan-next-replies button{min-height:44px;padding:5px 10px;border-color:#dbe7dd;background:#f1f6f0;font-size:.9rem}
+.kawan #kawan-form label{font-size:.86rem;font-weight:650}
+.kawan .kawan-compose{gap:8px}
+.kawan .kawan-compose input{min-height:44px;border-color:#c5d5c9;background:#fff}
+.kawan .kawan-compose button{min-height:44px;border:1px solid #bfd3c4;background:#eef5ef;color:#164233;padding:0 13px;border-radius:9px}
+.kawan #kawan-draft{border-top:1px solid #e1e9e1;margin-top:10px}
+.kawan #kawan-draft summary{font-size:.9rem;font-weight:650;cursor:pointer}
+.kawan #kawan-draft-text{font-size:.88rem;background:#f5f7f3}
+.kawan #kawan-handoff{flex:0 0 auto;padding:10px 16px 12px;border-top:1px solid #e0eadf;background:#f8faf7}
+.kawan #kawan-handoff .btn{width:100%;display:block;min-height:44px}.kawan #kawan-handoff [hidden]{display:none!important}.kawan .kawan-summary{background:#fff;border:1px solid #d4dfd5;font-size:.88rem}.kawan #kawan-draft-status{font-size:.85rem;line-height:1.4;color:#315345;margin:6px 0}
+.kawan .kawan-quote-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.kawan .kawan-quote-fields label{display:grid;gap:4px;min-width:0}
+.kawan .kawan-voice-mode{display:block;margin-top:4px}
+.kawan .kawan-voice-mode select{font:inherit;font-size:.88rem;max-width:100%;min-height:36px;padding:3px 5px;border:1px solid #b8cbbd;border-radius:6px;background:#fff;color:var(--ink)}
+.kawan .kawan-welcome .kawan-recording-hint{font-size:.78rem;color:#426254;margin-top:4px}
+.kawan .kawan-spoken-excerpt{text-decoration:underline dotted #6a8d7b;text-underline-offset:.16em}
+.kawan #kawan-voice-notice[hidden]{display:none}
+.kawan #kawan-date-choice:not([hidden]){display:grid;gap:6px;margin:4px 0 10px}
+.kawan .kawan-date-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kawan .kawan-date-actions input{font:inherit;min-height:44px;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #b8cbbd;border-radius:9px;padding:7px;background:#fff;color:var(--ink)}
+.kawan .kawan-date-actions button:disabled{opacity:.55;cursor:not-allowed}
+.kawan .kawan-quote-fields label[hidden]{display:none}
+.kawan .kawan-quote-fields input,.kawan .kawan-quote-fields select{box-sizing:border-box;min-height:44px;min-width:0;width:100%;max-width:100%;font:inherit;background:white;color:var(--ink);border:1px solid #c5d5c9;border-radius:8px;padding:7px}
+.kawan #kawan-import-quote{margin:5px 0}
+.kawan .kawan-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.kawan .kawan-footer .kawan-small{font-size:.83rem;line-height:1.35}
+.kawan #kawan-reset{flex:none;border:0;padding:0 1px;margin:0;background:none;color:#376251;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+.kawan-peek-hello .kawan-spoken-line{display:none}
+.kawan-peek-hello[data-speech-stage] .kawan-spoken-line{display:inline}
+.kawan-peek-hello[data-speech-stage] .kawan-invite-line{display:none}
+@media(max-width:540px){.kawan#kawan-airport,.kawan#kawan-airport[data-edge=left]{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;bottom:calc(max(8px,env(safe-area-inset-bottom)) + var(--kawan-keyboard,0px));max-height:calc(var(--kawan-view-height,100dvh) - 24px);border-radius:17px}}
+.kawan[data-keyboard=open] .kawan-welcome{--kawan-portrait-w:47px;--kawan-portrait-h:52px;--kawan-portrait-art:59px}.kawan[data-keyboard=open] .kawan-welcome{padding-block:4px}.kawan[data-keyboard=open] #kawan-handoff{padding-block:5px}
+
+#kawan-airport,#kawan-float,#kawan-cameo,#kawan-peek-hello{--ink:#18352c;--green:#176b4d;--cream:#fffaf0;--sand:#f8f3e9;--line:#dfd3bf;--muted:#52675d;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+#kawan-airport,#kawan-airport *{box-sizing:border-box}
+#kawan-airport{color:#18352c;font-size:16px;line-height:1.5;z-index:98}
+.kawan#kawan-airport{z-index:98}
+#kawan-float{z-index:49;left:max(12px,env(safe-area-inset-left));right:auto}
+#kawan-cameo,#kawan-peek-hello{z-index:49}
+#kawan-airport .btn{background:#176b4d;color:white;border:1px solid #176b4d;border-radius:12px;padding:12px 15px;text-align:center;text-decoration:none;font:700 15px/1.35 system-ui,sans-serif;white-space:normal;cursor:pointer}
+#kawan-airport .kawan-summary,#kawan-airport .kawan-msg{word-break:break-word;overflow-wrap:anywhere}
+#kawan-airport .kawan-ai-disclosure{font-size:.72rem;color:#426254;margin-top:1px;line-height:1.25}
+#kawan-airport .kawan-other-trips{font-size:.82rem;color:#176b4d;text-decoration:underline;display:inline-block;min-height:33px;padding-block:7px}
+#kawan-inline-trigger{min-height:44px;border:1px solid #c9b77d;background:#fffaf0;color:#18352c;padding:8px 15px;border-radius:25px;font:650 14px system-ui,sans-serif;cursor:pointer;margin:4px 0}
+.hero-actions #kawan-inline-trigger{background:transparent;color:#fffaf0;text-shadow:0 1px 4px #10241d;border:0;text-decoration:underline;text-underline-offset:3px}
+#kawan-inline-trigger:focus-visible{outline:3px solid #b78024;outline-offset:3px}
+@media(max-width:540px){#kawan-float{right:auto;left:max(9px,env(safe-area-inset-left))}}
