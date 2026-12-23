@@ -675,7 +675,7 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 @media(max-width:420px){.tbt-roster-intro{padding:15px}.tbt-roster-copy h2{font-size:1.8rem}.tbt-roster-copy .lead{margin-bottom:12px}.tbt-roster-group{width:94%}.tbt-roster-card{padding:9px 3px}.tbt-roster-portrait{width:61px}.tbt-roster-card h3{font-size:.88rem}}
 
 </style>
-<link rel="stylesheet" href="/assets/kawan-concierge/concierge.css?v=20261223-voice-polish"></head>
+<link rel="stylesheet" href="/assets/kawan-concierge/concierge.css?v=20261223-silent-peeks"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header tbt-polished-header" id="top">
     <div class="shell tbt-topbar">
       <div class="tbt-brand-group">
@@ -711,7 +711,7 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
           <h1>Explore Bali with Budi.</h1>
           <p class="lead">Private tours, airport transfers and a day planned around you. Book directly with your friendly local driver.</p>
           <div class="hero-actions" data-trip-help-style="text">
-            <a class="btn btn-book" href="/plan-trip#waForm" data-enquiry-form="true" data-lead-source="hero_enquiry_form">Get a quote</a><button id="kawan-inline-trigger" type="button" aria-controls="kawan-panel">Ask Kawan</button>
+            <a class="btn btn-book" href="/plan-trip#waForm" data-enquiry-form="true" data-lead-source="hero_enquiry_form">Get a quote</a><button id="kawan-inline-trigger" type="button" aria-controls="kawan-panel">Ask Kawan · AI Bali guide</button>
           </div>
 </div>
       </div>
@@ -929,7 +929,7 @@ if (waForm) waForm.addEventListener('submit', (e) => {
   new MutationObserver(removeTattooStrip).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="/assets/kawan-concierge/concierge.js?v=20261223-meeting-voice" defer></script>
+<script src="/assets/kawan-concierge/concierge.js?v=20261223-silent-peeks" defer></script>
 <script>window.TBT_AI_ENDPOINT='https://flat-dawntbt-bali-ai-026d.tbt-tours-travel.workers.dev/chat';</script>
 
 
@@ -940,10 +940,10 @@ if (waForm) waForm.addEventListener('submit', (e) => {
     <div class="peek-frame" data-pose="bottom"><div class="peek-art"><img src="/assets/kawan-concierge/peek-bottom-pose.webp" alt=""><svg class="peek-lids" viewBox="0 0 390 343" aria-hidden="true" focusable="false"><defs><linearGradient id="lid-bottom" x2="0" y2="1"><stop stop-color="#f1a374"/><stop offset="1" stop-color="#e79b6b"/></linearGradient></defs><path d="M119 233c4-17 17-29 34-29 20 0 36 16 37 32 1 18-17 27-33 30-17 2-38-11-38-33Zm108-15c2-18 15-31 32-31 19 0 30 16 31 34 0 15-12 27-29 27-18 0-34-11-34-30Z" fill="url(#lid-bottom)"/><path d="M124 240q28 20 58-4m50-10q24 19 52-3" fill="none" stroke="#6d3e2a" stroke-width="2.8" stroke-linecap="round"/></svg><canvas class="peek-mouth" width="131" height="72" style="left:39.23076923076923%;top:72.01166180758017%;width:33.58974358974359%;height:20.99125364431487%" hidden></canvas><button class="kawan-peek-tap" type="button" aria-label="Say hello to Kawan and open chat" aria-controls="kawan-panel"></button></div></div>
   </div>
 </div>
-<button id="kawan-peek-hello" class="kawan-peek-hello" type="button" aria-controls="kawan-panel" hidden><span class="kawan-invite-line">Planning your Bali trip?</span><strong>Tap me for help</strong><span class="kawan-spoken-line">Hi, I’m Kawan. I’m here if you need me.</span></button>
+<button id="kawan-peek-hello" class="kawan-peek-hello" type="button" aria-controls="kawan-panel" hidden><span class="kawan-invite-line">Your AI Bali guide</span><strong>Tap me for help</strong><span class="kawan-spoken-line">Hi, I’m Kawan. I’m here if you need me.</span></button>
 <audio id="kawan-native-greeting" playsinline preload="none" hidden></audio>
-<button id="kawan-float" class="kawan-float" type="button" aria-label="Ask Kawan, Bali trip concierge" aria-controls="kawan-panel" aria-expanded="false" hidden>
-  <span class="kawan-float-label">Ask Kawan</span>
+<button id="kawan-float" class="kawan-float" type="button" aria-label="Ask Kawan, your AI Bali guide" aria-controls="kawan-panel" aria-expanded="false" hidden>
+  <span class="kawan-float-label"><span>Ask Kawan</span><small>Your AI Bali guide</small></span>
 </button>
 <aside id="kawan-airport" class="kawan" aria-labelledby="kawan-title" hidden>
   <div class="kawan-intro">

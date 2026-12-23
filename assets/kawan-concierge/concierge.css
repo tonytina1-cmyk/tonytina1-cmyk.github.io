@@ -171,3 +171,9 @@
 #kawan-airport .kawan-voice-controls .kawan-outline:hover{background:#e5eee8}
 #kawan-voice[aria-pressed="true"] .kawan-sound-off,#kawan-voice[aria-pressed="false"] .kawan-sound-on{display:none}
 #kawan-airport .kawan-ai-disclosure{font-weight:400;color:#52675d;font-size:.72rem}
+
+/* A clear guide label and a gentle, silent five-second return peek. */
+.kawan-cameo{--peek-duration:5s}
+.kawan-cameo[data-long-peek]{--peek-duration:8s}
+#kawan-float .kawan-float-label{gap:2px;padding:8px 13px;line-height:1.2;text-align:center}
+#kawan-float .kawan-float-label small{font-size:.68rem;font-weight:500;color:#e6f5ed;line-height:1.2}

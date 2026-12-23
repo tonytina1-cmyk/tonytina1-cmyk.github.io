@@ -376,9 +376,9 @@
     return [0,1,2].map(n=>(Number(peekSpeechCues[i*3+n])*(1-mix)+Number(peekSpeechCues[next*3+n])*mix)/9);
   }
   const peekArrivalMs=650,peekEyeContactMs=750,peekRetreatMs=580,peekWelcomeMs=8000;
-  const peekVisitTimes=Object.freeze([230,45000,120000]);
+  const peekVisitTimes=Object.freeze([230,18000,42000,80000,140000,220000,340000]);
   const peekEdges=[['left','top','right'],['right','top','left'],['left','bottom','right'],['right','bottom','left']];
-  const peekEdge=(start,index)=>peekEdges[start][index];
+  const peekEdge=(start,index)=>peekEdges[start][index%peekEdges[start].length];
   function canPeek({visible,reduced,opened,recentScroll,busy,parked}){
     return visible&&!reduced&&!opened&&!recentScroll&&!busy&&!parked;
   }
@@ -400,12 +400,17 @@
   const safe=[...document.querySelectorAll('#airport-transfer-form input,#airport-transfer-form select,#airport-transfer-form textarea,#airport-transfer-form button,.airport-quick-quote a,.floating-wa,footer a')];
   let parkFrame=0;
   launcher.hidden=false;
-  const cameo=$('kawan-cameo'),peekLine=$('kawan-peek-hello'),peekMs=3300,welcomeMs=peekWelcomeMs;
+  const cameo=$('kawan-cameo'),peekLine=$('kawan-peek-hello'),peekMs=5000,welcomeMs=peekWelcomeMs;
   const peekAudio=$('kawan-native-greeting'),peekTargets=[...cameo.querySelectorAll('.kawan-peek-tap')];
   const edgeStart=Math.floor(Math.random()*4);
   let openedKawan=false,peeking=false,cueTimer=0,hideTimer=0,cueIndex=0,lastScroll=-Infinity;
   let lineShown=false,arrivalTimer=0,audioGuard=0,eyeContactTimer=0,mouthFrame=0;
-  let playPending=false,greetingPlayed=false,playRequest=0;
+  let playPending=false,greetingPlayed=false,playRequest=0,nextPeekAfter=0;
+  const introductionKey='tbt.kawan.introduced';
+  try{greetingPlayed=sessionStorage.getItem(introductionKey)==='yes';}catch(_){}
+  lineShown=greetingPlayed;
+  function markGreeting(){greetingPlayed=true;lineShown=true;try{sessionStorage.setItem(introductionKey,'yes');}catch(_){}}
+
   let visibleMs=0,visibleFrom=document.hidden?null:performance.now();
   function foregroundElapsed(){return visibleMs+(visibleFrom===null?0:performance.now()-visibleFrom);}
   function planPeekExit(ms,after=stopPeek){
@@ -502,7 +507,7 @@
     if(!playPending||!peeking||document.hidden||openedKawan||!voiceEnabled||reduce.matches){
       peekAudio.pause();return;
     }
-    playPending=false;greetingPlayed=true;peekLine.hidden=false;
+    playPending=false;markGreeting();peekLine.hidden=false;
     clearTimeout(hideTimer);hideTimer=0;
     cameo.dataset.speechStage='speaking';peekLine.dataset.speechStage='speaking';
     mouthFrame=requestAnimationFrame(paintPeekMouth);
@@ -514,9 +519,9 @@
   }
   function greetFromPeek(){
     if(!peeking||playPending||cameo.dataset.speechStage||document.hidden||openedKawan)return;
-    if(!voiceEnabled||greetingPlayed||reduce.matches){openFromPeek();return;}
+    if(!voiceEnabled||greetingPlayed||reduce.matches){markGreeting();openFromPeek();return;}
     const request=++playRequest;
-    playPending=true;
+    playPending=true;markGreeting();
     cameo.dataset.arrivalComplete='true';
     peekLine.dataset.side=cameo.dataset.side;
     planPeekExit(welcomeMs,openFromPeek);
@@ -540,7 +545,7 @@
   function armCue(){
     clearTimeout(cueTimer);
     if(visibleFrom===null||openedKawan||reduce.matches||cueIndex>=peekVisitTimes.length)return;
-    const delay=Math.max(0,peekVisitTimes[cueIndex]-foregroundElapsed());
+    const delay=Math.max(0,peekVisitTimes[cueIndex]-foregroundElapsed(),nextPeekAfter-foregroundElapsed());
     cueTimer=setTimeout(()=>{
       const index=cueIndex++;
       const current=window.visualViewport;
@@ -553,6 +558,7 @@
         peeking=true;launcher.dataset.peekActive='true';cameo.hidden=false;
         const welcome=showPeekHello(cameo.dataset.side);
         planPeekExit(welcome?welcomeMs:peekMs);
+        nextPeekAfter=foregroundElapsed()+18000;
       }
       armCue();
     },delay);
@@ -618,7 +624,7 @@
     if(audio.getAttribute('src')!==path)audio.src=path;else audio.currentTime=0;
     audio.play().then(()=>{
       if(run!==audioRun||!voiceEnabled||panel.hidden)return;
-      if(key==='welcome')greetingPlayed=true;
+      if(key==='welcome')markGreeting();
       emitKawan('kawan_voice_start');actor.dataset.speaking=key;
       mouthLoop(run,key);
     }).catch(()=>{
@@ -647,8 +653,12 @@
     panel.hidden=!showing;widget.hidden=!showing;
     launcher.hidden=showing;launcher.setAttribute('aria-expanded',String(showing));
     if(!showing){
+      openedKawan=false;
       waveRun++;stopSpeech();
-      layoutLauncher();
+      // Resume silent peeks after a pause, never replay the introduction.
+      nextPeekAfter=foregroundElapsed()+18000;
+      while(cueIndex<peekVisitTimes.length&&peekVisitTimes[cueIndex]<foregroundElapsed())cueIndex++;
+      armCue();layoutLauncher();
       if(!launcher.classList.contains('kawan-parked'))launcher.focus({preventScroll:true});
       else ($('airport-enquiry')?.querySelector('h2')||$('kawan-inline-trigger'))?.focus({preventScroll:true});
       return;
@@ -658,7 +668,7 @@
     open.focus({preventScroll:true});
   }
   open.addEventListener('click',()=>togglePanel());
-  const launchKawan=()=>{if(panel.hidden){togglePanel('left');if(!greetingPlayed)speak('welcome');}};
+  const launchKawan=()=>{if(panel.hidden){const first=!greetingPlayed;togglePanel('left');if(first){markGreeting();speak('welcome');}}};
   launcher.addEventListener('click',launchKawan);
   $('kawan-inline-trigger')?.addEventListener('click',launchKawan);
   widget.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();togglePanel();}});
