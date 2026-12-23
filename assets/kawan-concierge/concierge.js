@@ -406,8 +406,8 @@
   const edgeStart=Math.floor(Math.random()*4);
   let openedKawan=false,peeking=false,cueTimer=0,hideTimer=0,cueIndex=0,lastScroll=-Infinity;
   let lineShown=false,arrivalTimer=0,audioGuard=0,eyeContactTimer=0,mouthFrame=0;
-  let playPending=false,greetingPlayed=false,playRequest=0,nextPeekAfter=0,autoGreeting=false;
-  const introductionKey='tbt.kawan.introduced.v2';
+  let playPending=false,greetingPlayed=false,playRequest=0,nextPeekAfter=0,autoGreeting=false,ordinaryGreetingAttempted=false;
+  const introductionKey='tbt.kawan.introduced.v3';
   try{greetingPlayed=sessionStorage.getItem(introductionKey)==='yes';}catch(_){}
   lineShown=greetingPlayed;
   function markGreeting(){greetingPlayed=true;lineShown=true;try{sessionStorage.setItem(introductionKey,'yes');}catch(_){}}
@@ -547,6 +547,29 @@
       if(request===playRequest){playPending=false;autoGreeting=false;}
     });
   }
+  // Use a real page click to request the introduction, without intercepting
+  // navigation, forms, accessibility controls or any click on Kawan himself.
+  document.addEventListener('click',event=>{
+    if(!event.isTrusted||event.defaultPrevented||ordinaryGreetingAttempted||greetingPlayed||
+       !voiceEnabled||openedKawan||document.hidden||reduce.matches||playPending)return;
+    const target=event.target;
+    if(!(target instanceof Element)||target.closest('a,button,input,select,textarea,label,form,nav,[role=button],[contenteditable],video,audio,#kawan-airport,#kawan-cameo,#kawan-peek-hello'))return;
+    if(document.activeElement?.closest('input,textarea,select,[contenteditable]'))return;
+    ordinaryGreetingAttempted=true;
+    if(!peeking){
+      const index=cueIndex<peekVisitTimes.length?cueIndex++:cueIndex;
+      cameo.dataset.side=peekEdge(edgeStart,index);
+      cameo.dataset.visitCue=String(index+1);
+      peeking=true;cameo.hidden=false;
+    }
+    clearTimeout(arrivalTimer);
+    // Make the same visible introduction promptly; don't open the chat unless tapped.
+    cameo.dataset.longPeek='true';cameo.dataset.arrivalComplete='true';
+    peekLine.dataset.side=cameo.dataset.side;peekLine.hidden=false;lineShown=true;
+    planPeekExit(welcomeMs);
+    nextPeekAfter=foregroundElapsed()+18000;armCue();
+    tryFirstGreeting();
+  });
   function showPeekHello(side){
     if(lineShown)return false;
     cameo.dataset.longPeek='true';peekLine.dataset.side=side;peekLine.hidden=false;
