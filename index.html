@@ -675,7 +675,7 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
 @media(max-width:420px){.tbt-roster-intro{padding:15px}.tbt-roster-copy h2{font-size:1.8rem}.tbt-roster-copy .lead{margin-bottom:12px}.tbt-roster-group{width:94%}.tbt-roster-card{padding:9px 3px}.tbt-roster-portrait{width:61px}.tbt-roster-card h3{font-size:.88rem}}
 
 </style>
-<link rel="stylesheet" href="/assets/kawan-concierge/concierge.css?v=20261223-monitored"></head>
+<link rel="stylesheet" href="/assets/kawan-concierge/concierge.css?v=20261223-voice-polish"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header tbt-polished-header" id="top">
     <div class="shell tbt-topbar">
       <div class="tbt-brand-group">
@@ -929,7 +929,7 @@ if (waForm) waForm.addEventListener('submit', (e) => {
   new MutationObserver(removeTattooStrip).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="/assets/kawan-concierge/concierge.js?v=20261223-monitored" defer></script>
+<script src="/assets/kawan-concierge/concierge.js?v=20261223-voice-polish" defer></script>
 <script>window.TBT_AI_ENDPOINT='https://flat-dawntbt-bali-ai-026d.tbt-tours-travel.workers.dev/chat';</script>
 
 
@@ -954,14 +954,8 @@ if (waForm) waForm.addEventListener('submit', (e) => {
     <div class="kawan-welcome">
       <div class="kawan-actor" id="kawan-actor" aria-hidden="true" data-pose="rest"><img width="63" height="95" alt=""></div>
       <div class="kawan-welcome-copy"><p>Hi, I’m Kawan. How can I help?</p>
-      <div class="kawan-voice-controls"><button type="button" id="kawan-voice" class="kawan-outline" aria-pressed="true">Budi’s voice on</button> <button type="button" id="kawan-replay" class="kawan-outline" hidden>Replay reply</button></div>
-      <label class="kawan-voice-mode" for="kawan-voice-mode"><span class="kawan-sr">Reply voice</span>
-      <select id="kawan-voice-mode">
-        <option value="recorded">Generated Budi voice</option>
-        <option value="device">All replies · device voice</option>
-      </select></label>
-      <p class="kawan-ai-disclosure">Virtual assistant · AI-generated voice</p><p id="kawan-recording-hint" class="kawan-recording-hint" hidden>Generated Budi voice speaks only part of this reply.</p>
-      <p id="kawan-voice-notice" class="kawan-small" role="status" hidden></p>
+      <div class="kawan-voice-controls"><button type="button" id="kawan-voice" class="kawan-outline" aria-label="Voice" aria-pressed="true" title="Mute voice"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><g class="kawan-sound-on"><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="kawan-sound-off"><path d="m16 9 5 6m0-6-5 6"/></g></svg></button><button type="button" id="kawan-replay" class="kawan-outline" aria-label="Replay reply" title="Replay reply" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg></button></div>
+      <p class="kawan-ai-disclosure">Virtual assistant · AI-generated voice</p>
       <span class="kawan-sr" id="kawan-audio-status" role="status"></span></div>
     </div>
     <div id="kawan-content">

@@ -164,3 +164,10 @@
 .hero-actions #kawan-inline-trigger{background:transparent;color:#fffaf0;text-shadow:0 1px 4px #10241d;border:0;text-decoration:underline;text-underline-offset:3px}
 #kawan-inline-trigger:focus-visible{outline:3px solid #b78024;outline-offset:3px}
 @media(max-width:540px){#kawan-float{right:auto;left:max(9px,env(safe-area-inset-left))}}
+
+/* Keep the concierge welcome clean: sound controls are icon-only. */
+#kawan-airport .kawan-voice-controls{display:flex;gap:4px;margin:4px 0 2px}
+#kawan-airport .kawan-voice-controls .kawan-outline{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #d4e0d7;border-radius:50%;background:#fff;color:#205b48;text-decoration:none}
+#kawan-airport .kawan-voice-controls .kawan-outline:hover{background:#e5eee8}
+#kawan-voice[aria-pressed="true"] .kawan-sound-off,#kawan-voice[aria-pressed="false"] .kawan-sound-on{display:none}
+#kawan-airport .kawan-ai-disclosure{font-weight:400;color:#52675d;font-size:.72rem}
