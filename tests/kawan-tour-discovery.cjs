@@ -44,4 +44,27 @@ for(const phrase of ['a Ubud tour for 2 adults staying in Sanur','Ubud day tour'
 for(const phrase of ['Airport transfer for 2 adults staying in Sanur','hotel transfer from Ubud to Sanur']){
  const first=run([phrase])[0];check(!first.state.planning&&first.state.mode!=='tour','existing transfer '+phrase);
 }
+
+const conversational=run(['a tour for 2 adults staying in sanur','relaxed','culture and rice terraces','what will we see','how much walking','how long','can we have lunch','can we skip monkey forest','what will we see','what about Uluwatu','how much','what does that include','can we choose this','10 Jan 2027','Review']);
+check(conversational[3].answer.includes('Monkey Forest'),'what to see');
+check(conversational[4].answer.includes('walking distance'),'walking caveat');
+check(conversational[5].answer.includes('traffic')&&conversational[5].answer.includes('Sanur'),'time responds to base');
+check(conversational[6].state.notes.includes('Allow time for lunch and breaks'),'lunch preference');
+check(conversational[7].state.notes.includes('Please avoid: Monkey Forest'),'exclude stop');
+check(!conversational[8].answer.includes('Monkey Forest'),'excluded stop not resuggested');
+check(conversational[9].state.plan.recommended==='Ubud'&&conversational[9].state.plan.discussed==='Uluwatu','alternative discussed without selection');
+check(conversational[10].answer.includes('five hundred thousand')&&k.pickClip('how much',conversational[10])==='tour-price-recorded','exact standard guide clip');
+check(conversational[11].answer.includes('Suzuki van'),'inclusions');
+check(conversational[12].state.tour==='Uluwatu','this refers to recently discussed route');
+for(const x of conversational.slice(0,12)){check(!k.makeDraft(x.state),'no early draft during follow-up');check(!/flight number|airport transfer/i.test(x.answer),'no airport leak');}
+const replyDraft=k.makeDraft(conversational.at(-1).state);
+for(const part of ['Sanur','Uluwatu','2 (2 adults)','Please avoid: Monkey Forest','Allow time for lunch and breaks','10 Jan 2027'])check(replyDraft.includes(part),'draft '+part);
+const modifications=run(['Ubud day tour','what about Uluwatu','Keep Ubud','can we skip monkey forest','what will we see','actually make it active','add monkey forest','what will we see']);
+check(modifications[1].state.pendingTour.target==='Uluwatu','switch pending');
+check(modifications[2].state.tour==='Ubud','keep selected tour');
+check(!modifications[4].answer.includes('Monkey Forest'),'exclusion persists');
+check(modifications[5].state.notes.includes('Pace: active'),'pace correction');
+check(!modifications[6].state.notes.includes('Please avoid: Monkey Forest'),'restore stop');
+check(modifications[7].answer.includes('Monkey Forest'),'restored stop can be suggested');
+check(run(['Ubud day tour','what about Uluwatu','Switch to Uluwatu'])[2].state.tour==='Uluwatu','explicit switch');
 console.log(n+' tour-discovery assertions passed');
