@@ -929,7 +929,7 @@ if (waForm) waForm.addEventListener('submit', (e) => {
   new MutationObserver(removeTattooStrip).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="/assets/kawan-concierge/concierge.js?v=20261224-driver-phrasing" defer></script>
+<script src="/assets/kawan-concierge/concierge.js?v=20270101-tour-voice-v4" defer></script>
 <script>window.TBT_AI_ENDPOINT='https://flat-dawntbt-bali-ai-026d.tbt-tours-travel.workers.dev/chat';</script>
 
 
@@ -952,15 +952,15 @@ if (waForm) waForm.addEventListener('submit', (e) => {
       <div class="kawan-actor" id="kawan-actor" aria-hidden="true" data-pose="rest"><img width="63" height="95" alt=""></div>
       <div class="kawan-welcome-copy"><p>Hi, I’m Kawan. How can I help?</p>
       <div class="kawan-voice-controls"><button type="button" id="kawan-voice" class="kawan-outline" aria-label="Voice" aria-pressed="true" title="Mute voice"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><g class="kawan-sound-on"><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="kawan-sound-off"><path d="m16 9 5 6m0-6-5 6"/></g></svg></button><button type="button" id="kawan-replay" class="kawan-outline" aria-label="Replay reply" title="Replay reply" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6"/></svg></button></div>
-      <p class="kawan-ai-disclosure">Virtual assistant · AI-generated voice</p>
-      <span class="kawan-sr" id="kawan-audio-status" role="status"></span></div>
+      <p class="kawan-ai-disclosure">Guided virtual assistant · AI-generated recorded voice</p>
+      <p class="kawan-small">Kawan’s recorded voice provides guidance. Personalised details appear in the conversation.</p><p id="kawan-voice-notice" class="kawan-small" role="status" hidden></p><span class="kawan-sr" id="kawan-audio-status" role="status"></span></div>
     </div>
     <div id="kawan-content">
     <div class="kawan-suggestions" aria-label="Trip help options">
       <button type="button" id="kawan-check-fare" class="kawan-outline" aria-expanded="false" aria-controls="kawan-fares">Check a fare</button>
       <button type="button" class="kawan-outline" data-question="Where do I meet the driver at the airport?">Find my driver</button>
       <button type="button" class="kawan-outline" data-question="What details do I need for an airport quote?" data-quote>Airport quote</button>
-      <button type="button" class="kawan-outline" data-question="Can you help plan a private Bali day tour?">Plan a day tour</button>
+      <button type="button" class="kawan-outline" data-question="Can you help plan a private Bali day tour?">Help me choose a tour</button>
     </div>
     <div class="kawan-fares" id="kawan-fares" hidden>
       <p>Choose your hotel area</p>
@@ -985,7 +985,7 @@ if (waForm) waForm.addEventListener('submit', (e) => {
       <button type="button" id="kawan-skip-detail" class="kawan-outline">I don’t know yet</button>
     </div>
     <form id="kawan-form">
-      <label for="kawan-question">Or type a question</label>
+      <label for="kawan-question">Ask a question or tell Kawan your preferences</label>
       <div class="kawan-compose"><input id="kawan-question" maxlength="300" autocomplete="off" placeholder="e.g. Can we do a day tour to Ubud?" required>
       <button class="btn" type="submit">Ask</button></div>
     </form>
