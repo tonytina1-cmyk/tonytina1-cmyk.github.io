@@ -242,12 +242,94 @@
     if(plainUbud)return guideReply(d,clips['ubud-full-recorded'].text,'',{contact:true,awaiting:d.awaiting,promptClip:'ubud-full-recorded'});
     return guideReply(d,narr.join(' '),'',{contact:true,awaiting:d.awaiting,review,promptClip});
   }
+  // Conversational tour discovery: local, deterministic and based on TBT's existing tours.
+  // Discovery never sends data, creates a booking, or invents an exact route price.
+  const plannerRoutes=Object.freeze({
+    'Ubud':{match:/\b(?:ubud|tegallalang|monkey forest)\b/i,focus:'rice terraces, village culture and temple or forest stops',easy:'pick one countryside stop and a comfortable lunch; leave steps or long walks optional'},
+    'Uluwatu':{match:/\b(?:uluwatu|melasti|kecak)\b/i,focus:'coastal viewpoints, beaches and sunset at Uluwatu Temple',easy:'choose one viewpoint or beach rather than trying to fit many stops; verify access at each venue'},
+    'East Bali':{match:/\b(?:east bali|sidemen|tirta gangga)\b/i,focus:'countryside, water gardens and a quieter scenic drive',easy:'make Sidemen or Tirta Gangga your main stop, with extra breaks and driving time'},
+    'Kintamani':{match:/\b(?:kintamani|mount batur|mt\.? batur)\b/i,focus:'volcano views, scenic highlands and a coffee stop',easy:'choose a viewpoint and lunch rather than a strenuous trek'}
+  });
+  const plannerStart=/\b(?:help (?:(?:me|us) )?(?:choose|decide|plan)|recommend|suggest(?:ion|ions)?|which (?:tour|trip|area|day trip)|what (?:tour|trip|should we do|should i do)|best (?:tour|trip|day trip)|ideas for (?:a|our) (?:day|tour)|not sure (?:what|which)|first time in bali|what do you recommend|what would you recommend)\b/i;
+  const plannerCompare=/\b(?:compare|versus|vs\.?|difference|which (?:one|is better|would you choose|would suit)|better (?:for|with)|alternatives?|other options?|something (?:else|different))\b/i;
+  function plannerReply(q,old){
+    const prior=old.plan||{},plan={...prior,interests:[...(prior.interests||[])],excluded:[...(prior.excluded||[])]};
+    const state={...old,mode:'tour',planning:true,plan,skipped:{...(old.skipped||{})}};
+    const chosen=Object.keys(plannerRoutes).filter(k=>plannerRoutes[k].match.test(q));
+    const set=(field,value)=>{if(value)state[field]=value};
+    const parsedParty=partySize(q),barePax=plan.awaiting==='party'&&/^(?:[1-9]|[1-4][0-9]|50|one|two|three|four|five|six|seven|eight|nine|ten)[.!? ]*$/i.test(q)?q.replace(/[.!? ]/g,''):null;
+    let pax=parsedParty||(barePax?(numbers.includes(barePax.toLowerCase())?numbers.indexOf(barePax.toLowerCase())+1:Number(barePax)):null);
+    if(pax>=1&&pax<=50){state.pax=pax;const groups=[...q.matchAll(/\b(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:adults?|kids?|children|child|infants?)\b/gi)].map(m=>m[0]).join(', ');if(groups)state.groupNotes=groups;else if(pax!==old.pax)delete state.groupNotes;}
+    if(/\b(?:kids?|children|child|toddlers?|family)\b/i.test(q)&&! /\b(?:no|without) (?:kids|children)\b/i.test(q))plan.party='family with children';
+    if(/\b(?:older|elderly|senior|parents|grandparents|limited mobility|wheelchair|mobility|not much walking|easy walking|no stairs|less walking)\b/i.test(q))plan.party='travellers who prefer easier walking';
+    if(/\b(?:couple|honeymoon|just (?:the )?two of us)\b/i.test(q))plan.party='couple';
+    if(/\b(?:no|without) (?:kids|children)\b/i.test(q))plan.party='adults';
+    if(/\b(?:relaxed|slow|easy|not (?:too )?rushed|less walking|no stairs|shorter|take our time|not too much walking)\b/i.test(q))plan.pace='relaxed';
+    else if(/\b(?:busy|packed|active|adventure|lots of activities|more stops)\b/i.test(q))plan.pace='active';
+    else if(/\b(?:balanced|moderate|normal pace)\b/i.test(q))plan.pace='balanced';
+    const topics=[['culture',/\b(?:culture|temples?|rice terraces?|traditional|villages?)\b/i],['coast',/\b(?:sunset|beaches?|coast|ocean|kecak)\b/i],['scenery',/\b(?:mountains?|volcano|views?|scenic|countryside|nature)\b/i],['quiet',/\b(?:quiet|less crowded|no crowds|peaceful|hidden gems)\b/i]];
+    for(const [name,re] of topics)if(re.test(q)){if(new RegExp('\\b(?:no|skip|without|avoid|not interested in)\\s+(?:the\\s+)?'+(name==='coast'?'(?:beach|sunset|coast)':name==='culture'?'(?:temple|culture)':name==='scenery'?'(?:mountains?|volcano|views?)':'(?:quiet|crowds?)'),'i').test(q)){plan.excluded=[...new Set([...plan.excluded,name])];plan.interests=plan.interests.filter(x=>x!==name)}else{plan.interests=[...new Set([...plan.interests,name])];plan.excluded=plan.excluded.filter(x=>x!==name)}}
+    const pickup=q.match(/\b(?:staying (?:in|at)|based (?:in|at)|pickup (?:from|at)|pick-up (?:from|at)|our hotel is)\s+([^,;!?]+?)(?=\s+(?:and (?:we|want|would)|with\s+\d|on\s+\d)|[,;!?]|$)/i)?.[1];
+    const knownBase=/^(?:sanur|kuta|legian|ubud|canggu|seminyak|nusa dua|jimbaran|uluwatu|sidemen|amed|lovina|kintamani)[.!? ]*$/i;
+    const pureBase=plan.awaiting==='base'&&knownBase.test(q)&&!/\b(?:tour|choose|prefer|instead)\b/i.test(q);
+    if(pickup)state.place=placeText(pickup);
+    else if(pureBase)state.place=placeText(q);
+    if(!pickup&&!pureBase&&plan.awaiting==='base'&&!chosen.length&&!unknownTourDetail.test(q)&&/^[\p{L}][\p{L}\p{N}'’ .&()-]{1,90}$/u.test(q)&&!/\b(?:how|what|why|which|can|recommend|suggest|tour|not|skip|yes|no|thanks|other)\b/i.test(q))state.place=placeText(q);
+    if(state.place)plan.base=state.place;
+    if(unknownTourDetail.test(q)&&plan.awaiting)plan['skip_'+plan.awaiting]=true;
+    const duration=tourDuration(q);if(duration)set('duration',duration);
+    const date=q.match(new RegExp(String.raw`\b(?:\d{1,2}\s+(?:`+months+String.raw`)|(?:`+months+String.raw`)\s+\d{1,2})(?:\s+\d{4})?\b`,'i'))?.[0]||q.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0];if(date)set('date',date);
+    const risky=/\b(?:refund|cancel|deposit|payment|already booked|my booking|our booking|medical emergency|available|availability|guarantee|price|cost|fare|how much|tickets?)\b/i;
+    if(risky.test(q)){const pricing=/\b(?:price|cost|fare|how much)\b/i.test(q),answer=pricing?standardTourGuide:'Budi needs to confirm availability, ticket arrangements, booking changes and any extra charges. Nothing is booked here.';return guideReply(state,answer,pricing?'tour-price-recorded':'',{contact:false,awaiting:'planner-'+(plan.awaiting||'choice')});}
+    const selection=!pickup&&!pureBase&&!plannerCompare.test(q)&&chosen.length===1&&(/\b(?:choose|book|pick|go with|sounds good|let'?s do|we want|prefer|instead|quote for)\b/i.test(q)||plan.awaiting==='choice'&&/^(?:ubud|uluwatu|east bali|sidemen|kintamani|mount batur)[.!? ]*$/i.test(q));
+    const acceptance=/^(?:yes|that one|first one|option 1|sounds good|go with that|let'?s do it)[.!? ]*$/i.test(q);
+    const alt=/^(?:second one|option 2)[.!? ]*$/i.test(q);
+    const target=selection?chosen[0]:plan.awaiting==='choice'&&acceptance&&plan.recommended?plan.recommended:plan.awaiting==='choice'&&alt&&plan.alternative?plan.alternative:'';
+    if(target){
+      const {planning,plan:preferences,...next}=state;
+      next.tour=target;next.awaiting='';next.notes=[...new Set([...(next.notes||[]),preferences.party&&'Group: '+preferences.party,preferences.pace&&'Pace: '+preferences.pace,preferences.interests.length&&'Interests: '+preferences.interests.join(', '),preferences.excluded.length&&'Please avoid: '+preferences.excluded.join(', ')].filter(Boolean))].slice(-6);
+      const reply=tourReply(target+' day tour',next);
+      return {...reply,answer:'Good choice. '+target+' is your preferred route. '+reply.answer,clip:'',promptClip:reply.clip&&clips[reply.clip]?.text&&reply.answer.includes(clips[reply.clip].text)?reply.clip:reply.promptClip||''};
+    }
+    const rank=Object.keys(plannerRoutes).map(area=>{
+      let score=0;
+      const interests=plan.interests;
+      if(area==='Ubud'){score+=interests.includes('culture')?4:0;score+=/ubud/i.test(plan.base||'')?3:0}
+      if(area==='Uluwatu'){score+=interests.includes('coast')?5:0;score+=/nusa dua|jimbaran|uluwatu|kuta/i.test(plan.base||'')?2:0}
+      if(area==='East Bali'){score+=interests.includes('quiet')?5:0;score+=interests.includes('scenery')?2:0;score+=/sidemen|amed/i.test(plan.base||'')?3:0}
+      if(area==='Kintamani'){score+=interests.includes('scenery')?4:0;score+=/kintamani/i.test(plan.base||'')?3:0}
+      if(plan.pace==='relaxed'&&area==='Ubud')score++;
+      if(plan.pace==='relaxed'&&plan.base&&/sidemen/i.test(plan.base)&&area==='East Bali')score+=2;
+      if(chosen.includes(area)&&!pureBase)score+=4;
+      if(plan.excluded.includes('culture')&&area==='Ubud')score-=4;if(plan.excluded.includes('coast')&&area==='Uluwatu')score-=4;if(plan.excluded.includes('scenery')&&['Kintamani','East Bali'].includes(area))score-=3;
+      return {area,score}
+    }).sort((a,b)=>b.score-a.score).map(x=>x.area);
+    if(plannerCompare.test(q)&&chosen.length===2){
+      plan.recommended=chosen[0];plan.alternative=chosen[1];plan.awaiting='choice';
+      return guideReply(state,chosen.map(area=>area+': '+plannerRoutes[area].focus+'.').join(' ')+' '+(plan.pace==='relaxed'||plan.party?.includes('walking')?'With your preferred pace, compare access and drive time with Budi. ':'')+' Which would you prefer? Or ask me about another option.','',{contact:false,awaiting:'planner-choice',switchChoices:['Choose '+chosen[0],'Choose '+chosen[1]]});
+    }
+    const needsParty=!state.pax&&!plan.party&&!plan.skip_party,needsPace=!plan.pace&&!plan.skip_pace,needsInterest=!plan.interests.length&&!plan.skip_interest,needsBase=!plan.base&&!plan.skip_base;
+    let prompt='';
+    if(needsParty){plan.awaiting='party';prompt='Who is travelling? For example, two adults, a family with children, or travellers who prefer easy walking.'}
+    else if(needsPace){plan.awaiting='pace';prompt='Would you prefer a relaxed day, a balanced day or an active day with more stops?'}
+    else if(needsInterest){plan.awaiting='interest';prompt='What sounds best: culture and rice terraces, beaches and sunset, volcano views, or quieter countryside?'}
+    else if(needsBase){plan.awaiting='base';prompt='Where are you staying in Bali? Your pickup area helps me suggest a practical route.'}
+    if(prompt&&!plannerCompare.test(q)){const choices={party:['Two adults','Family with children','Prefer easy walking'],pace:['Relaxed','Balanced','Active'],interest:['Culture and rice terraces','Beaches and sunset','Volcano views','Quiet countryside']}[plan.awaiting]||[];const intro=(old.planning?'':'Let’s choose a tour that suits you. ');return guideReply(state,intro+prompt,'',{contact:false,awaiting:'planner-'+plan.awaiting,switchChoices:choices});}
+    let [first,second]=rank;
+    if(/\b(?:other|another|different|alternative)\b/i.test(q)&&prior.recommended){first=rank.find(x=>x!==prior.recommended)||first;second=rank.find(x=>x!==first&&x!==prior.recommended)||second}
+    plan.recommended=first;plan.alternative=second;plan.awaiting='choice';
+    const easy=plan.pace==='relaxed'||/walking|family/.test(plan.party||'');
+    const context=[plan.party==='family with children'?'a family with children':plan.party==='couple'?'a couple':plan.party||state.pax&&state.pax+' travellers',plan.pace&&plan.pace+' pace',plan.base&&'starting in '+plan.base].filter(Boolean).join(', ');
+    const answer=(context?'For '+context+', I’d suggest ':'I’d suggest ')+first+' for '+plannerRoutes[first].focus+'. '+(easy?'To keep it comfortable, '+plannerRoutes[first].easy+'. ':'')+second+' is another option for '+plannerRoutes[second].focus+'. Travel and site access vary; Budi can confirm a route suited to your group. Would you like '+first+', '+second+', or another idea?';
+    return guideReply(state,answer,'',{contact:false,awaiting:'planner-choice',switchChoices:['Choose '+first,'Choose '+second,'Other options']});
+  }
   function makeReply(text,old,rates){
     const q=String(text).trim().slice(0,300),d={...old};
     if(/\b(?:medical emergency|in danger|serious injury|ambulance)\b/i.test(q))return {state:d,answer:'If someone is in immediate danger, ask nearby staff for emergency help now. Don’t wait for a reply here or on WhatsApp.'};
     const social=/^(?:hi|hey|hello|hiya|good\s+(?:morning|afternoon|evening)|g['’]?day|halo|hallo|selamat\s+(?:pagi|siang|sore|malam))(?:[\s,]+(?:there|budi|kawan|mate))?[\s.!?]*$/i;
     const identity=/^(?:who are you|are you (?:budi|kawan|a real person|human)|is (?:that|this) budi)[\s.!?]*$/i;
     const contactBudi=/^(?:(?:can|could|may) (?:i|we) |i(?:['’]d like| want) to |(?:please|help me) )?(?:talk to|speak (?:to|with)|message|contact|whatsapp)(?:\s+with)?\s+budi(?:\s+please)?[\s.!?]*$/i;
+    if(!old.pendingTour&&(old.planning||plannerStart.test(q)||plannerCompare.test(q)&&/\b(?:ubud|uluwatu|sidemen|east bali|kintamani)\b/i.test(q))&&!/\b(?:airport|dps|ngurah rai|refund|cancel|deposit|payment|my booking|our booking|already booked|multi[ -]day|several days|island trip|nusa penida|nusa lembongan|hotel[ -]to[ -]hotel|hotel transfer|port transfer|fast boat|ferry)\b/i.test(q)&&!contactBudi.test(q)&&!social.test(q)&&!identity.test(q))return plannerReply(q,old);
     if(old.mode==='tour'&&old.pendingTour){
       const { pendingTour:pending,...unchanged }=old;
       const command=q.toLowerCase().replace(/[.!?]+$/,'').trim();
@@ -274,6 +356,7 @@
       return guideReply(d,reply,'',{contact:!!context||!!d.direction,awaiting:d.awaiting});
     }
     if(contactBudi.test(q)){
+      if(d.planning)return guideReply(d,'Of course. You can ask Budi directly or choose a tour first. No booking has been made.','',{contact:true,direct:true});
       if(d.mode==='tour')return guideReply(d,clips['tour-review-recorded'].text,'tour-review-recorded',{contact:true,review:true,awaiting:d.awaiting,recap:[d.tour,d.duration,d.date,d.pax&&d.pax+' people',d.place&&'pick-up: '+d.place].filter(Boolean).join(' · ')});
       if(d.direction||d.area||d.destination)return guideReply(d,'Of course. Your airport transfer details are in the draft below. You can review them before opening WhatsApp. Nothing has been sent.','',{contact:true,review:true,awaiting:d.awaiting});
       return guideReply(d,'Of course. Tap “Ask Budi on WhatsApp” below to contact him directly.','',{contact:true,direct:true});
@@ -341,7 +424,7 @@
   }
   function makeDraft(d){
     if(d.mode==='tour'){
-      if(d.pendingTour)return '';
+      if(d.pendingTour||d.planning)return '';
       const notes=tourNotes(d);
       return ['Hi Budi, could I get a quote for a private Bali day tour?',d.tour&&'Tour area: '+d.tour,d.duration&&'Tour length: '+d.duration,d.guest&&'Name: '+d.guest,d.date&&'Travel date: '+d.date,d.pax&&'Passengers: '+d.pax+(d.groupNotes?' ('+d.groupNotes+')':''),d.place&&'Pick-up hotel or area: '+d.place,notes.length&&'Preferences: '+notes.join('; '),d.bags&&'Other requests: '+d.bags,'Please confirm availability, pickup arrangements and total price. Thank you.'].filter(Boolean).join('\n');
     }
@@ -739,7 +822,7 @@
   }
   function updateHandoff(){
     if(!currentResult)return;
-    if(state.pendingTour){
+    if(state.pendingTour||state.planning&&!currentResult.direct){
       draft.hidden=true;draft.open=false;handoff.hidden=true;handoffUrl='';
       $('kawan-draft-text').textContent='';return;
     }
@@ -796,7 +879,7 @@
     input.addEventListener('input',updateHandoff);
     // Edits in the review form carry forward into the conversation, not only the WhatsApp text.
     input.addEventListener('change',()=>{
-      if(!currentResult||state.pendingTour)return;
+      if(!currentResult||state.pendingTour||state.planning)return;
       const k=input.dataset.quoteField;
       const v=input.value.replace(/[\r\n]+/g,' ').trim().slice(0,input.maxLength>0?input.maxLength:100);
       if(k==='pax'){
@@ -872,7 +955,7 @@
       b.addEventListener('click',()=>{ask(label);field.focus({preventScroll:true});});switchChoice.append(b);
     }
     switchChoice.hidden=!result.switchChoices?.length;
-    quick.hidden=!result.awaiting||!!state.pendingTour;
+    quick.hidden=!result.awaiting||!!state.pendingTour||result.awaiting==='planner-choice';
     const chooseDate=result.awaiting==='date'&&!(result.direct||result.review)&&(!state.mode||(result.answer.includes(clips['tour-date'].text)||result.nextQuestion===clips['tour-date'].text));
     showDateChoice(chooseDate);
     reset.hidden=false;revealInConcierge(reply);if(nextDetail&&!chooseDate)revealInConcierge(nextDetail);if(chooseDate)revealInConcierge(dateGroup);
