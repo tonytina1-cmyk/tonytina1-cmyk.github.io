@@ -29,4 +29,19 @@ check(i[4].state.plan.base==='Sidemen'&&!i[4].state.tour,'pickup does not silent
 check(i[5].state.tour==='East Bali','bare East Bali selection');
 check(run(['Recommend a day tour','Nusa Penida'])[1].direct===true,'island trip escalation');
 check(run(['Recommend a day tour','medical emergency'])[1].answer.includes('immediate danger'),'emergency precedence');
+
+// Natural enquiries: reproduce Tony's private-preview report exactly.
+for(const phrase of ['a tour for 2 adults staying in sanur','A private tour for 2 adults staying in Ubud','a tour for 2 adults from Ubud','day tour from Sanur','I want a tour for 4 people','tour please','a tour for a family based in Nusa Dua']){
+ const first=run([phrase])[0];check(first.state.planning,phrase+' enters discovery');check(k.makeDraft(first.state)==='',phrase+' avoids premature draft');check(!/flight|airport/i.test(first.answer),phrase+' avoids airport question');
+}
+const natural=run(['a tour for 2 adults staying in sanur','relaxed','rice terraces and culture','Choose Ubud','10 Jan 2027','Full day','Review']);
+check(natural[0].state.pax===2&&natural[0].state.place==='Sanur','exact phrase retains passenger and base');
+check(natural[0].state.plan.awaiting==='pace','asks pace next');check(natural[2].state.plan.recommended==='Ubud','tailored route');
+check(natural[3].state.tour==='Ubud','explicit selection');const naturalDraft=k.makeDraft(natural.at(-1).state);check(naturalDraft.includes('2 (2 adults)')&&naturalDraft.includes('Sanur'),'draft preserves original information');
+for(const phrase of ['a Ubud tour for 2 adults staying in Sanur','Ubud day tour','a tour to Ubud','how much for a private day tour']){
+ const first=run([phrase])[0];check(!first.state.planning&&first.state.mode==='tour','existing explicit tour '+phrase);
+}
+for(const phrase of ['Airport transfer for 2 adults staying in Sanur','hotel transfer from Ubud to Sanur']){
+ const first=run([phrase])[0];check(!first.state.planning&&first.state.mode!=='tour','existing transfer '+phrase);
+}
 console.log(n+' tour-discovery assertions passed');
