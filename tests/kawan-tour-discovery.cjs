@@ -67,4 +67,12 @@ check(modifications[5].state.notes.includes('Pace: active'),'pace correction');
 check(!modifications[6].state.notes.includes('Please avoid: Monkey Forest'),'restore stop');
 check(modifications[7].answer.includes('Monkey Forest'),'restored stop can be suggested');
 check(run(['Ubud day tour','what about Uluwatu','Switch to Uluwatu'])[2].state.tour==='Uluwatu','explicit switch');
+
+// Voice guidance is drawn from existing approved, archived recording mappings.
+let voiceContext={};
+for(const [phrase,key] of [['a tour for 2 adults staying in sanur','planner-pace'],['relaxed','planner-interest'],['culture and rice terraces','guide-Ubud'],['what will we see','guide-Ubud'],['how much walking','guide-walking'],['how long','guide-relaxed'],['can we have lunch','guide-lunch'],['can we skip monkey forest','guide-preferences'],['what about Uluwatu','guide-Uluwatu'],['how much','tour-price-recorded']]){
+ const result=k.makeReply(phrase,voiceContext,{Sanur:'Rp 350,000'});voiceContext=result.state;
+ check(k.recordedGuidance(phrase,result)===key,'recorded guidance '+phrase);
+ check(!!k.clips[key]?.src&&k.clips[key].src.startsWith('/assets/kawan-concierge/audio/'),'public audio path '+key);
+}
 console.log(n+' tour-discovery assertions passed');
