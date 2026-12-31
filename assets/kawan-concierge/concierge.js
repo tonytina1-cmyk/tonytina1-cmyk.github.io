@@ -242,6 +242,8 @@
     if(plainUbud)return guideReply(d,clips['ubud-full-recorded'].text,'',{contact:true,awaiting:d.awaiting,promptClip:'ubud-full-recorded'});
     return guideReply(d,narr.join(' '),'',{contact:true,awaiting:d.awaiting,review,promptClip});
   }
+  // Reuse existing approved recordings and amplitude-derived mouth cues.
+  Object.assign(clips,{"planner-party":{"text":"How many adults and children will be travelling? Please include the children's ages if relevant.","src":"/assets/kawan-concierge/audio/kawan_0478.mp3","mouth":"001101101000000000110110000000100000000000110000000000001110000001100000100100010001000000000111000000","frameStep":0.06},"planner-pace":{"text":"A relaxed outing means fewer stops and more time at each place. A busier sightseeing day covers more ground. Which pace would your group enjoy?","src":"/assets/kawan-concierge/audio/kawan_addon_20261115_014.wav","mouth":"000000011100011001000000000010001100000001100110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","frameStep":0.06},"planner-interest":{"text":"Of course. Would you prefer a relaxed beach day, culture and temples, scenic countryside, or something adventurous?","src":"/assets/kawan-concierge/audio/kawan_0009.mp3","mouth":"000001100011100000000000000000000001101101101111111111000010000111111000011001100000011001100010001100000110000000110010000000000000000000000000000000","frameStep":0.06},"planner-base":{"text":"What is your exact pickup location? A hotel or villa name helps avoid confusion.","src":"/assets/kawan-concierge/audio/kawan_0479.mp3","mouth":"0000000001101001111101100100011110110111111100001011011111100111011110010001000100111000000000011000","frameStep":0.06},"guide-Ubud":{"text":"For a ubud day tour, please tell Budi about culture, temples or countryside stops. He can check the available options and give you a current quote.","src":"/assets/kawan-concierge/audio/kawan_0096.mp3","mouth":"00000011100101101100111110000000001100111100100110111000110001110011000100001110010000100011100000000001011001100011011101001000000000000111001100001100","frameStep":0.06},"guide-Uluwatu":{"text":"For a uluwatu day tour, please tell Budi about coastal viewpoints, beaches or temple stops. He can check the available options and give you a current quote.","src":"/assets/kawan-concierge/audio/kawan_0099.mp3","mouth":"000000000111001111100011111000011001111110000000000001110000111111000100110101111100000100110010011000000000011001110001100100110011100000000000000010111001001111111101001000000000000000000001100000111000011100000000000","frameStep":0.06},"guide-East Bali":{"text":"For a east bali day tour, please tell Budi about your preferred sights and a comfortable travel pace. He can check the available options and give you a current quote.","src":"/assets/kawan-concierge/audio/kawan_0105.mp3","mouth":"00000000001111110000000111111011100111110000000011000111100110111110111100111101101100111100001100110011010111100110110111000000000000010011011101111110110011100000111100110011111101110000111000000000","frameStep":0.06},"guide-Kintamani":{"text":"For a kintamani day tour, please tell Budi about scenic views and the stops you would most like to include. He can check the available options and give you a current quote.","src":"/assets/kawan-concierge/audio/kawan_0102.mp3","mouth":"00001101100010111110001110011100000001100011101101110110000000000011100000000000010010011000011001100110000000010000001100010001101111000110010000000000000000001110000100011010011000001100","frameStep":0.06},"guide-lunch":{"text":"Let Budi know your food preferences and budget. Please confirm whether lunch is included or paid separately in your quote.","src":"/assets/kawan-concierge/audio/kawan_0064.mp3","mouth":"00000000110001011111110001000110000010000001100100000000000000100011000110011011010000000000000000000010000000000000000000000000000000000000","frameStep":0.06},"guide-walking":{"text":"We can discuss fewer stops, a gentler pace and easier access. Tell Budi about any walking or step concerns so he can check the route carefully.","src":"/assets/kawan-concierge/audio/kawan_addon_20261115_028.wav","mouth":"000000000011001110100001110000111000110000000000101100100111000100100011100110000000000011110000001111110111010000011000000100110010011000110100000010001111000000011000100","frameStep":0.06},"guide-preferences":{"text":"I've noted your preferences and will keep them in mind when suggesting tours.","src":"/assets/kawan-concierge/audio/kawan_booking_20261118_039.wav","mouth":"00000000000000000000001001100110001100100011100000000010100000010011000000111100000000000110010100000001110000000000000000","frameStep":0.06},"guide-relaxed":{"text":"Let's choose fewer stops, leave time for lunch and avoid rushing. Tell Budi about any walking or heat concerns when planning the day.","src":"/assets/kawan-concierge/audio/kawan_0057.mp3","mouth":"00000000010001110001111001110000011001110011111000010011011101110011000000111001101111111100011111101100110000001100110000011001111001011100","frameStep":0.06},"guide-confirm":{"text":"Please get the final price directly from Budi before confirming. I cannot verify a live quote here.","src":"/assets/kawan-concierge/audio/kawan_0078.mp3","mouth":"00000000000111100000000100001100110000110000000000000000000000000000000000000000000100010001110000110000100000000000000000000000000100000000000000000000000000000","frameStep":0.06}});
   // Conversational tour discovery: local, deterministic and based on TBT's existing tours.
   // Discovery never sends data, creates a booking, or invents an exact route price.
   const plannerRoutes=Object.freeze({
@@ -325,7 +327,7 @@
     else if(needsPace){plan.awaiting='pace';prompt='Would you prefer a relaxed day, a balanced day or an active day with more stops?'}
     else if(needsInterest){plan.awaiting='interest';prompt='What sounds best: culture and rice terraces, beaches and sunset, volcano views, or quieter countryside?'}
     else if(needsBase){plan.awaiting='base';prompt='Where are you staying in Bali? Your pickup area helps me suggest a practical route.'}
-    if(prompt&&!plannerCompare.test(q)){const choices={party:['Two adults','Family with children','Prefer easy walking'],pace:['Relaxed','Balanced','Active'],interest:['Culture and rice terraces','Beaches and sunset','Volcano views','Quiet countryside']}[plan.awaiting]||[];const intro=(old.planning?'':'Let’s choose a tour that suits you. ');return guideReply(state,intro+prompt,'',{contact:false,awaiting:'planner-'+plan.awaiting,switchChoices:choices});}
+    if(prompt&&!plannerCompare.test(q)){const choices={party:['Two adults','Family with children','Prefer easy walking'],pace:['Relaxed','Balanced','Active'],interest:['Culture and rice terraces','Beaches and sunset','Volcano views','Quiet countryside']}[plan.awaiting]||[];const key='planner-'+plan.awaiting;return guideReply(state,clips[key].text,key,{contact:false,awaiting:key,switchChoices:choices});}
     let [first,second]=rank;
     if(/\b(?:other|another|different|alternative)\b/i.test(q)&&prior.recommended){first=rank.find(x=>x!==prior.recommended)||first;second=rank.find(x=>x!==first&&x!==prior.recommended)||second}
     plan.recommended=first;plan.alternative=second;delete plan.discussed;plan.awaiting='choice';
@@ -517,14 +519,31 @@
   }
   function localEnglishVoice(list){
     const english=(list||[]).filter(v=>v.localService===true&&/^en(?:[-_]|$)/i.test(v.lang||''));
-    return english.find(v=>/^en[-_]au$/i.test(v.lang))||english.find(v=>v.default)||english[0]||null;
+    return english.find(v=>/^en[-_]au$/i.test(v.lang)&&/enhanced|premium|natural/i.test(v.name||''))||english.find(v=>/^en[-_]au$/i.test(v.lang))||english.find(v=>/enhanced|premium|natural/i.test(v.name||''))||english.find(v=>v.default)||english[0]||null;
   }
   function deviceLine(voices,Utterance,text){
     const voice=localEnglishVoice(voices);
     if(!voice||typeof Utterance!=='function'||!text.trim())return null;
     const line=new Utterance(text);
-    line.voice=voice;line.lang=voice.lang;line.rate=0.95;
+    line.voice=voice;line.lang=voice.lang;line.rate=0.95;line.pitch=1;line.volume=1;
     return line;
+  }
+  // Prefer an entire approved recording; otherwise speak the complete written response with an explicitly local device voice.
+  function voicePlan(key,text,voices,Utterance){
+    if(recordedVoiceMatch(key,text)==='full')return {kind:'recorded',key};
+    const line=deviceLine(voices,Utterance,text);
+    return line?{kind:'device',line}:{kind:'unavailable'};
+  }
+  function recordedGuidance(q,result){
+    const exact=pickClip(q,result);
+    if(recordedVoiceMatch(exact,result.answer)!=='none')return exact;
+    const state=result.state||{},route=state.tour||state.plan?.discussed||state.plan?.recommended;
+    if(/\b(?:skip|leave out|avoid|without|no|not interested|don['’]t want|remove|include|add|put back)\b/i.test(q)&&/\b(?:noted|left|updated|keep)\b/i.test(result.answer))return 'guide-preferences';
+    if(/\b(?:lunch|food stop|meal|restaurant)\b/i.test(q)&&/lunch|breaks/i.test(result.answer))return 'guide-lunch';
+    if(/\b(?:walking|walk|stairs|steps|mobility|accessible|wheelchair)\b/i.test(q)&&/walking|access/i.test(result.answer))return 'guide-walking';
+    if(/\b(?:how long|how far|duration|drive time|travel time)\b/i.test(q)&&/timing|traffic|hours/i.test(result.answer))return 'guide-relaxed';
+    if(route&&clips['guide-'+route]&&/\b(?:tour|suggest|option|day|route|recommend)\b/i.test(result.answer))return 'guide-'+route;
+    return '';
   }
   function pickClip(q,result) {
     // No generic voice snippets over a different answer.
@@ -550,7 +569,7 @@
   function canPeek({visible,reduced,opened,recentScroll,busy,parked}){
     return visible&&!reduced&&!opened&&!recentScroll&&!busy&&!parked;
   }
-  if(typeof module!=='undefined'&&module.exports)module.exports={makeReply,makeDraft,phone,pickClip,recordedVoiceMatch,localEnglishVoice,deviceLine,clips,guideLines,quoteUrl,airportRoute,peekVisitTimes,peekEdge,canPeek,peekMouthAt,peekEyeContactMs,peekWelcomeMs};
+  if(typeof module!=='undefined'&&module.exports)module.exports={makeReply,makeDraft,phone,pickClip,recordedVoiceMatch,localEnglishVoice,deviceLine,voicePlan,recordedGuidance,clips,guideLines,quoteUrl,airportRoute,peekVisitTimes,peekEdge,canPeek,peekMouthAt,peekEyeContactMs,peekWelcomeMs};
   if(typeof document==='undefined')return;
   const $=id=>document.getElementById(id);
   if(!$('kawan-airport'))return;
@@ -561,7 +580,10 @@
   let state={},voiceEnabled=defaultVoice,selectedClip='',currentClip='',audioRun=0,waveRun=0,frame=0;
   const panel=$('kawan-panel'),content=$('kawan-content'),messages=$('kawan-messages'),open=$('kawan-open'),form=$('kawan-form'),field=$('kawan-question'),voice=$('kawan-voice'),draft=$('kawan-draft'),status=$('kawan-audio-status'),reset=$('kawan-reset');
   const actor=$('kawan-actor'),art=actor.querySelector('img'),replay=$('kawan-replay'),handoff=$('kawan-handoff'),whatsapp=$('kawan-whatsapp'),reviewQuote=$('kawan-review-quote');
-  let lastReply='',voicePromptOnly=false;
+  let lastReply='',lastSpokenText='',fallbackClip='',deviceActive=null,deviceGuard=0,deviceMouthTimer=0;
+  const synth=window.speechSynthesis,voiceNotice=$('kawan-voice-notice');
+  function getVoices(){try{return synth?.getVoices()||[];}catch(_){return [];}}
+  function announceVoice(text){voiceNotice.hidden=!text;voiceNotice.textContent=text;}
   const audio=new Audio(),reduce=window.matchMedia('(prefers-reduced-motion: reduce)'),base='/assets/kawan-concierge/';
   audio.preload='none';
   const widget=$('kawan-airport'),triggers=[...document.querySelectorAll('[data-kawan-trigger]')];
@@ -767,7 +789,7 @@
     },delay);
   }
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){visibleMs=foregroundElapsed();visibleFrom=null;stopCues();}
+    if(document.hidden){visibleMs=foregroundElapsed();visibleFrom=null;stopCues();if(deviceActive){stopSpeech();announceVoice('Voice paused. Replay when you return.');}}
     else if(visibleFrom===null){visibleFrom=performance.now();armCue();}
   });
   reduce.addEventListener?.('change',()=>{if(reduce.matches)stopCues();else {armCue();}});
@@ -775,11 +797,11 @@
   armCue();
   function showVoice(){
     voice.setAttribute('aria-pressed',String(voiceEnabled));
-    voice.title=voiceEnabled?'Mute voice':'Unmute voice';
-    const replayLabel=voicePromptOnly?'Play voice excerpt':'Replay reply';
-    replay.setAttribute('aria-label',replayLabel);replay.title=replayLabel;
-    replay.hidden=!voiceEnabled||!selectedClip;
+    voice.title=voiceEnabled?'Mute voice':'Unmute voice';voice.textContent=voiceEnabled?'Voice on':'Voice off';
+    replay.setAttribute('aria-label','Replay full reply');replay.title='Replay full reply';
+    replay.hidden=!voiceEnabled||!lastSpokenText;
   }
+  synth?.addEventListener?.('voiceschanged',()=>{if(lastSpokenText&&voiceEnabled)showVoice();});
   showVoice();
   addEventListener('scroll',()=>{lastScroll=performance.now();if(peeking)stopPeek();},{passive:true});
   function pose(name){
@@ -797,6 +819,8 @@
   function stopSpeech(){
     audioRun++;cancelAnimationFrame(frame);
     if(!audio.paused)audio.pause();
+    clearTimeout(deviceGuard);deviceGuard=0;clearTimeout(deviceMouthTimer);
+    if(deviceActive){deviceActive=null;try{synth.cancel();}catch(_){}}
     currentClip='';pose('rest');actor.removeAttribute('data-speaking');
   }
   function mouthLoop(run,key){
@@ -825,8 +849,34 @@
     });
   }
   audio.addEventListener('ended',stopSpeech);
-  function speakCurrentReply(allowExcerpt=false){
-    if(voiceEnabled&&!panel.hidden&&(!voicePromptOnly||allowExcerpt))speak(selectedClip);
+  function speakDevice(line){
+    if(!synth||!line||!voiceEnabled||panel.hidden)return;
+    waveRun++;stopSpeech();const run=audioRun;
+    deviceActive=line;currentClip='device';let spoken=false;
+    announceVoice('Personalised reply · device voice');
+    const done=()=>{if(run!==audioRun||deviceActive!==line)return;stopSpeech();};
+    const failed=()=>{if(run!==audioRun||deviceActive!==line)return;stopSpeech();speakFallback();};
+    line.onstart=()=>{if(run!==audioRun||deviceActive!==line)return;spoken=true;clearTimeout(deviceGuard);deviceGuard=setTimeout(failed,90000);actor.dataset.speaking='device';pose('talk0');};
+    // Boundary events track actual speech; avoid fake mouth timing when a voice does not provide them.
+    line.onboundary=e=>{if(run!==audioRun||deviceActive!==line||!spoken)return;pose('mouth1');clearTimeout(deviceMouthTimer);deviceMouthTimer=setTimeout(()=>{if(run===audioRun&&deviceActive===line)pose('talk0');},115);};
+    line.onend=done;line.onerror=failed;
+    deviceGuard=setTimeout(failed,7000);
+    try{synth.speak(line);}catch(_){failed();}
+  }
+  function speakFallback(){
+    if(!voiceEnabled||panel.hidden)return;
+    const key=fallbackClip;
+    if(key&&clips[key]){
+      speak(key);announceVoice(recordedVoiceMatch(key,lastReply)==='full'?'':'Recorded guidance · full personalised answer is on screen.');
+    }else{stopSpeech();announceVoice('A recording is not available for this answer. Your full answer is on screen.');}
+  }
+  function speakCurrentReply(){
+    if(!voiceEnabled||panel.hidden||!lastSpokenText)return;
+    // Prefer reliable recorded guidance whenever available; this works without installed device voices.
+    if(fallbackClip&&clips[fallbackClip]){speakFallback();return;}
+    const choice=voicePlan(selectedClip,lastSpokenText,getVoices(),window.SpeechSynthesisUtterance);
+    if(choice.kind==='device'){speakDevice(choice.line);}
+    else speakFallback();
   }
   function sizeConcierge(){
     const vv=window.visualViewport;
@@ -866,9 +916,9 @@
     voiceEnabled=!voiceEnabled;
     try{localStorage.setItem(voicePreference,voiceEnabled?'on':'off');}catch(_){}
     showVoice();
-    if(voiceEnabled){if(messages.children.length)speakCurrentReply();}else{waveRun++;stopSpeech();stopPeek();status.textContent='Voice off.';}
+    if(voiceEnabled){if(messages.children.length)speakCurrentReply();}else{waveRun++;stopSpeech();stopPeek();status.textContent='Voice off.';announceVoice('');}
   });
-  replay.addEventListener('click',()=>speakCurrentReply(true));
+  replay.addEventListener('click',()=>speakCurrentReply());
   function add(prefix,text,kind,excerpt=''){
     const p=document.createElement('p');p.className='kawan-msg'+kind;const b=document.createElement('strong');b.textContent=prefix;p.append(b);
     const start=excerpt?text.indexOf(excerpt):-1;
@@ -1020,14 +1070,15 @@
     }
     if(JSON.stringify(previous.stops)!==JSON.stringify(state.stops))detailByKey.stops.value=(state.stops||[]).join('; ');
     if(state.destination&&!state.area&&state.destination!==previous.destination)detailByKey.place.value=state.destination;
-    lastReply=result.answer;selectedClip=pickClip(q,result);
-    voicePromptOnly=recordedVoiceMatch(selectedClip,lastReply)==='excerpt';
-    const reply=add('Kawan',lastReply,'',voicePromptOnly?clips[selectedClip].text:'');
+    lastReply=result.answer;selectedClip=pickClip(q,result);fallbackClip=recordedGuidance(q,result);
+    lastSpokenText=[lastReply,...[result.detailNote,result.recap,result.nextQuestion].filter(x=>x&&!lastReply.includes(x))].join(' ');
+    const reply=add('Kawan',lastReply,'');
+    if(fallbackClip&&recordedVoiceMatch(fallbackClip,lastReply)!=='full')add('Spoken guidance',clips[fallbackClip].text,' kawan-summary');
     if(result.detailNote)add('Tour details',result.detailNote,' kawan-summary');
     if(result.recap)add('Your enquiry',result.recap,' kawan-summary');
     const nextDetail=result.nextQuestion?add('Next detail',result.nextQuestion,' kawan-summary'):null;
     showVoice();
-    if(voiceEnabled&&selectedClip&&!voicePromptOnly){speakCurrentReply();}
+    if(voiceEnabled&&lastSpokenText){speakCurrentReply();}
     else{
       waveRun++;stopSpeech();status.textContent='';
       if(!reduce.matches){pose('thinking');const run=waveRun;setTimeout(()=>{if(waveRun===run&&!currentClip)pose('rest');},280);}
@@ -1056,5 +1107,5 @@
     }
     if(event.detail===0&&b.hasAttribute('data-fare'))fareTrigger.focus({preventScroll:true});
   }));
-  reset.addEventListener('click',()=>{state={};quick.hidden=true;$('kawan-switch-choice').replaceChildren();$('kawan-switch-choice').hidden=true;showDateChoice(false);currentResult=null;pageQuoteExtras={};details.forEach(input=>input.value='');showFarePicker(false);messages.replaceChildren();field.value='';draft.open=false;draft.hidden=true;$('kawan-draft-text').textContent='';handoff.hidden=true;handoffUrl='';reset.hidden=true;selectedClip='';lastReply='';voicePromptOnly=false;waveRun++;stopSpeech();status.textContent='';showVoice();content.scrollTop=0;field.focus({preventScroll:true});});
+  reset.addEventListener('click',()=>{state={};quick.hidden=true;$('kawan-switch-choice').replaceChildren();$('kawan-switch-choice').hidden=true;showDateChoice(false);currentResult=null;pageQuoteExtras={};details.forEach(input=>input.value='');showFarePicker(false);messages.replaceChildren();field.value='';draft.open=false;draft.hidden=true;$('kawan-draft-text').textContent='';handoff.hidden=true;handoffUrl='';reset.hidden=true;selectedClip='';lastReply='';lastSpokenText='';fallbackClip='';announceVoice('');waveRun++;stopSpeech();status.textContent='';showVoice();content.scrollTop=0;field.focus({preventScroll:true});});
 })();
