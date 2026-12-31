@@ -316,7 +316,7 @@
       return {area,score}
     }).sort((a,b)=>b.score-a.score).map(x=>x.area);
     if(plannerCompare.test(q)&&chosen.length===2){
-      plan.recommended=chosen[0];plan.alternative=chosen[1];plan.awaiting='choice';
+      plan.recommended=chosen[0];plan.alternative=chosen[1];delete plan.discussed;plan.awaiting='choice';
       return guideReply(state,chosen.map(area=>area+': '+plannerRoutes[area].focus+'.').join(' ')+' '+(plan.pace==='relaxed'||plan.party?.includes('walking')?'With your preferred pace, compare access and drive time with Budi. ':'')+' Which would you prefer? Or ask me about another option.','',{contact:false,awaiting:'planner-choice',switchChoices:['Choose '+chosen[0],'Choose '+chosen[1]]});
     }
     const needsParty=!state.pax&&!plan.party&&!plan.skip_party,needsPace=!plan.pace&&!plan.skip_pace,needsInterest=!plan.interests.length&&!plan.skip_interest,needsBase=!plan.base&&!plan.skip_base;
@@ -328,11 +328,83 @@
     if(prompt&&!plannerCompare.test(q)){const choices={party:['Two adults','Family with children','Prefer easy walking'],pace:['Relaxed','Balanced','Active'],interest:['Culture and rice terraces','Beaches and sunset','Volcano views','Quiet countryside']}[plan.awaiting]||[];const intro=(old.planning?'':'Let’s choose a tour that suits you. ');return guideReply(state,intro+prompt,'',{contact:false,awaiting:'planner-'+plan.awaiting,switchChoices:choices});}
     let [first,second]=rank;
     if(/\b(?:other|another|different|alternative)\b/i.test(q)&&prior.recommended){first=rank.find(x=>x!==prior.recommended)||first;second=rank.find(x=>x!==first&&x!==prior.recommended)||second}
-    plan.recommended=first;plan.alternative=second;plan.awaiting='choice';
+    plan.recommended=first;plan.alternative=second;delete plan.discussed;plan.awaiting='choice';
     const easy=plan.pace==='relaxed'||/walking|family/.test(plan.party||'');
     const context=[plan.party==='family with children'?'a family with children':plan.party==='couple'?'a couple':plan.party||state.pax&&state.pax+' travellers',plan.pace&&plan.pace+' pace',plan.base&&'starting in '+plan.base].filter(Boolean).join(', ');
     const answer=(context?'For '+context+', I’d suggest ':'I’d suggest ')+first+' for '+plannerRoutes[first].focus+'. '+(easy?'To keep it comfortable, '+plannerRoutes[first].easy+'. ':'')+second+' is another option for '+plannerRoutes[second].focus+'. Travel and site access vary; Budi can confirm a route suited to your group. Would you like '+first+', '+second+', or another idea?';
     return guideReply(state,answer,'',{contact:false,awaiting:'planner-choice',switchChoices:['Choose '+first,'Choose '+second,'Other options']});
+  }
+  // Follow-up answers retain the visitor's actual selection, not just the last area mentioned.
+  const followupFacts=Object.freeze({
+    Ubud:{see:'rice terraces, a village culture or temple stop, and optionally the Monkey Forest',walk:'rice terraces and forest or temple stops can involve uneven paths or steps; we can leave those optional'},
+    Uluwatu:{see:'a coastal viewpoint, a beach and Uluwatu Temple around sunset; the Kecak fire dance is optional',walk:'beach access and temple grounds can involve slopes or steps; choose viewpoints and check access with Budi'},
+    'East Bali':{see:'Sidemen countryside, Tirta Gangga water gardens or local village stops',walk:'water gardens and village stops vary in terrain; choose easier paths and shorter visits where possible'},
+    Kintamani:{see:'Mount Batur views, highland scenery and a coffee stop; a trek is not necessary',walk:'a scenic viewpoint and café can make this a less strenuous outing; Budi can confirm access'}
+  });
+  const excludedStops=Object.freeze([
+    ['Monkey Forest',/\bmonkey forest\b/i],['waterfalls',/\bwaterfalls?\b/i],['temples',/\btemples?\b/i],['beaches',/\bbeaches?\b/i],['Kecak fire dance',/\b(?:kecak|fire dance|fire show)\b/i],['swings',/\bswings?\b/i]
+  ]);
+  function tourFollowup(q,old){
+    if(!old.planning&&old.mode!=='tour')return null;
+    if(/\b(?:airport|dps|ngurah rai|transfer|refund|cancel|deposit|payment|already booked|my booking|our booking|medical emergency|in danger|serious injury|ambulance|multi[ -]day|nusa penida|nusa lembongan|hotel[ -]to[ -]hotel|ferry)\b/i.test(q))return null;
+    const advisory=!!old.planning,plan=old.plan?{...old.plan,interests:[...(old.plan.interests||[])],excluded:[...(old.plan.excluded||[])]}:null;
+    const state={...old,notes:[...(old.notes||[])],...(plan?{plan}:{})};
+    const named=Object.keys(followupFacts).find(area=>plannerRoutes[area].match.test(q));
+    const reference=named||old.tour||plan?.discussed||plan?.recommended;
+    const facts=followupFacts[reference];
+    const isChoice=/^(?:can|could|may) (?:we|i) (?:choose|pick|go with|do|book) (?:this|that|it|this one|that one|the first one|the second one)(?:\s+(?:tour|option|day trip))?[.!? ]*$/i.test(q);
+    if(isChoice&&advisory&&plan?.recommended){const chosen=/second/i.test(q)?plan.alternative:/first/i.test(q)?plan.recommended:plan.discussed||plan.recommended;return plannerReply('Choose '+chosen,state);}
+    if(isChoice&&old.tour&&!advisory)return tourReply('Review',state);
+    if(/\b(?:actually|instead|change|make it|prefer)\b/i.test(q)&&/\b(?:relaxed|balanced|active|less walking|not too rushed)\b/i.test(q)&&!advisory){const pace=/\b(?:relaxed|less walking|not too rushed)\b/i.test(q)?'relaxed':/\bactive\b/i.test(q)?'active':'balanced';state.notes=state.notes.filter(n=>!/^Pace: /.test(n)).concat('Pace: '+pace);return guideReply(state,'I’ve updated your preferred pace to '+pace+'. '+(old.tour?old.tour+' remains your selected tour. ':'')+' Budi can confirm the stops and timing.','',{contact:true,awaiting:state.awaiting});}
+    const negative=/\b(?:skip|leave out|avoid|without|no|not interested in|don['’]t want|do not want|remove)\b/i;
+    const positive=/\b(?:include|add|put back|actually want|changed our mind)\b/i;
+    const avoided=excludedStops.filter(([,re])=>re.test(q));
+    if(avoided.length&&(negative.test(q)||positive.test(q))){
+      const remove=negative.test(q);
+      const labels=avoided.map(x=>x[0]),notes=(state.notes||[]).filter(n=>!labels.some(label=>n.toLowerCase()===(('Please avoid: '+label).toLowerCase())));
+      if(remove)notes.push(...labels.map(label=>'Please avoid: '+label));
+      if(remove&&labels.includes('Kecak fire dance'))state.notes=notes.filter(n=>!kecakPlan.test(n));else state.notes=notes;
+      if(plan){plan.stopExclusions=[...new Set([...(plan.stopExclusions||[]).filter(x=>!labels.includes(x)),...(remove?labels:[])])];}
+      const reply=remove?'Absolutely. I’ve left '+labels.join(' and ')+' out of your suggested plan. We can make the day more flexible around your other interests.':'I’ve noted that '+labels.join(' and ')+' can be considered again; Budi can confirm the practical arrangements.';
+      return guideReply(state,reply+(reference?' '+reference+' is still your '+(advisory?'suggested':'selected')+' route.':''),'',{contact:!advisory,awaiting:advisory?'planner-choice':state.awaiting,switchChoices:advisory&&plan?.recommended?['Choose '+plan.recommended,'Other options']:[]});
+    }
+    const price=/\b(?:how much|price|cost|fare|what (?:does|is) (?:that|it|the price) include|what(?:’s|'s| is) included|inclusions)\b/i;
+    if(price.test(q)&&!/\b(?:walking|walk|time|long|hours|drive|distance|stairs|steps)\b/i.test(q)){
+      const specific=/\b(?:extra|tickets?|lunch|child seat|wheelchair|discount|per person|special)\b/i.test(q);
+      const answer=specific?'Budi can confirm that extra cost or inclusion for your group. The published standard guide rates are not a final trip price.':standardTourGuide;
+      return guideReply(state,answer,specific?'':'tour-price-recorded',{contact:!advisory,awaiting:advisory?'planner-'+(plan?.awaiting||'choice'):state.awaiting});
+    }
+    let reply='';
+    if(/\b(?:what (?:will|would|can|could|should) (?:we|i) (?:see|visit|do)|what(?:’s|'s| is) there|what (?:stops|places)|what does (?:the|this|that) tour include|what happens on)\b/i.test(q)&&facts){
+      const avoids=[...(state.notes||[]).filter(n=>/^Please avoid: /.test(n)).map(n=>n.slice(14)),...(plan?.stopExclusions||[])];
+      let see=facts.see;if(avoids.some(x=>/monkey forest/i.test(x)))see=see.replace(', and optionally the Monkey Forest','');
+      if(avoids.some(x=>/kecak/i.test(x)))see=see.replace('; the Kecak fire dance is optional','');
+      if(avoids.some(x=>/temples?/i.test(x)))see=see.replace(/ or temple stop| and Uluwatu Temple around sunset/gi,'');
+      if(avoids.some(x=>/beaches/i.test(x)))see=see.replace(/, a beach and /gi,', and ');
+      reply='For '+reference+', you could build the day around '+see+'. '+(avoids.length?'I’ve left your excluded stops out. ':'')+'These are suggestions, not a fixed itinerary.';
+    }
+    else if(/\b(?:walking|walk|stairs|steps|mobility|accessible|wheelchair)\b/i.test(q)&&facts){
+      if(/\b(?:prefer|need|want|can['’]t|cannot|no|not much|less|limited|avoid|easy)\b/i.test(q)){
+        state.notes=[...new Set([...state.notes,'Prefer shorter walks and easier access'])];
+        if(plan){plan.pace='relaxed';plan.party='travellers who prefer easier walking';}else state.notes=state.notes.filter(n=>!/^Pace: /.test(n)).concat('Pace: relaxed');
+      }
+      reply='For '+reference+', '+facts.walk+'. I can suggest a gentler plan, but exact walking distance and accessibility need confirmation for the actual stops.';
+    }
+    else if(/\b(?:how long|duration|how many hours|drive time|travel time|how far)\b/i.test(q)&&facts){
+      reply='That depends on your pickup area'+(state.place?' ('+state.place+')':'')+', traffic and the stops you choose. The published full-day private driver guide is up to 10 hours; a half-day can suit a smaller route. Budi can confirm realistic timing for '+reference+'.';
+    }
+    else if(/\b(?:lunch|food stop|meal|break|restaurant)\b/i.test(q)){
+      state.notes=[...new Set([...state.notes,'Allow time for lunch and breaks'])];
+      reply='Yes, we can ask Budi to allow time for lunch or breaks'+(reference?' on the '+reference+' plan':'')+'. The restaurant, dietary preferences and meal cost can be agreed separately.';
+    }
+    else if(named&&/^(?:and |but )?(?:what about|how about|could we do|would you suggest)\b/i.test(q)){
+      const current=old.tour||plan?.recommended;
+      reply=named+' is another option for '+followupFacts[named].see+'. '+(current&&current!==named?'Compared with '+current+', it is a different route. Your '+current+' plan stays unchanged unless you choose to switch.':'You can choose this route or ask about another area.');
+      if(advisory&&plan){plan.alternative=named;plan.discussed=named;return guideReply(state,reply,'',{contact:false,awaiting:'planner-choice',switchChoices:[...(current&&current!==named?['Choose '+current]:[]),'Choose '+named]});}
+      if(!advisory&&current&&current!==named){return guideReply({...state,pendingTour:{target:named,request:named+' day tour'}},reply+' Would you like to switch or keep your existing tour?','',{contact:false,awaiting:'tour-switch',switchChoices:['Switch to '+named,'Keep '+current]});}
+    }
+    if(!reply)return null;
+    return guideReply(state,reply,'',{contact:!advisory,awaiting:advisory?'planner-'+(plan?.awaiting||'choice'):state.awaiting,switchChoices:advisory&&plan?.recommended?['Choose '+plan.recommended,...(plan.alternative?['Choose '+plan.alternative]:[]),'Other options']:[]});
   }
   function makeReply(text,old,rates){
     const q=String(text).trim().slice(0,300),d={...old};
@@ -340,6 +412,8 @@
     const social=/^(?:hi|hey|hello|hiya|good\s+(?:morning|afternoon|evening)|g['’]?day|halo|hallo|selamat\s+(?:pagi|siang|sore|malam))(?:[\s,]+(?:there|budi|kawan|mate))?[\s.!?]*$/i;
     const identity=/^(?:who are you|are you (?:budi|kawan|a real person|human)|is (?:that|this) budi)[\s.!?]*$/i;
     const contactBudi=/^(?:(?:can|could|may) (?:i|we) |i(?:['’]d like| want) to |(?:please|help me) )?(?:talk to|speak (?:to|with)|message|contact|whatsapp)(?:\s+with)?\s+budi(?:\s+please)?[\s.!?]*$/i;
+    const contextual=old.pendingTour?null:tourFollowup(q,old);
+    if(contextual)return contextual;
     if(!old.pendingTour&&(old.planning||plannerStart.test(q)||genericTourDiscovery(q)||plannerCompare.test(q)&&/\b(?:ubud|uluwatu|sidemen|east bali|kintamani)\b/i.test(q))&&!/\b(?:airport|dps|ngurah rai|refund|cancel|deposit|payment|my booking|our booking|already booked|multi[ -]day|several days|island trip|nusa penida|nusa lembongan|hotel[ -]to[ -]hotel|hotel transfer|port transfer|fast boat|ferry)\b/i.test(q)&&!contactBudi.test(q)&&!social.test(q)&&!identity.test(q))return plannerReply(q,old);
     if(old.mode==='tour'&&old.pendingTour){
       const { pendingTour:pending,...unchanged }=old;
