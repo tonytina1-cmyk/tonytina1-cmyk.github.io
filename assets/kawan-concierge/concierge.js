@@ -151,7 +151,7 @@
     const noFire=/\b(?:no|skip|without|leave out|not interested in) (?:the )?(?:kecak|fire (?:show|dance))\b/i.test(q);
     const sunsetFire=!noFire&&fireShow.test(q)&&(uluwatuOuting(q)||d.tour==='Uluwatu');
     const areas=tourAreas.filter(([,match])=>match.test(q));
-    const pickup=q.match(/\b(?:pick(?:\s|-)?up (?:is |at |from )?|(?:we['’]re|we are|i['’]m|i am) staying (?:at|in) |our hotel is )([^,;!?]+?)(?=\s+(?:on\s+\d|for\s+\d|with\s+\d|and\s+(?:we|there|then|there are))\b|[,;!?]|$)/i)?.[1];
+    const pickup=q.match(/\b(?:pick(?:\s|-)?up (?:is |at |from )?|(?:we['’]re|we are|i['’]m|i am) staying (?:at|in) |our hotel is |staying (?:at|in) |based (?:at|in) )([^,;!?]+?)(?=\s+(?:on\s+\d|for\s+\d|with\s+\d|and\s+(?:we|there|then|there are))\b|[,;!?]|$)/i)?.[1];
     const clean=value=>String(value??'').replace(/[\r\n\t]+/g,' ').trim().replace(/[.!?]+$/,'').slice(0,130);
     const date=q.match(new RegExp(String.raw`\b(?:\d{1,2}\s+(?:`+months+String.raw`)|(?:`+months+String.raw`)\s+\d{1,2})(?:\s+\d{4})?\b`,'i'))?.[0]||q.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0];
     const bare=q.match(/^(?:(?:actually[, ]+)?(?:make that|make it|change (?:it|that) to)\s+|actually[, ]+)?(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)[.!? ]*$/i)?.[1];
@@ -252,6 +252,17 @@
   });
   const plannerStart=/\b(?:help (?:(?:me|us) )?(?:choose|decide|plan)|recommend|suggest(?:ion|ions)?|which (?:tour|trip|area|day trip)|what (?:tour|trip|should we do|should i do)|best (?:tour|trip|day trip)|ideas for (?:a|our) (?:day|tour)|not sure (?:what|which)|first time in bali|what do you recommend|what would you recommend)\b/i;
   const plannerCompare=/\b(?:compare|versus|vs\.?|difference|which (?:one|is better|would you choose|would suit)|better (?:for|with)|alternatives?|other options?|something (?:else|different))\b/i;
+  // A generic tour request with group/pickup details is discovery, not an airport enquiry.
+  function genericTourDiscovery(q){
+    if(!/\b(?:tours?|day trips?|sightseeing)\b/i.test(q))return false;
+    if(/\b(?:airport|dps|ngurah rai|transfer|shuttle|ferry|fast boat)\b/i.test(q))return false;
+    // Do not intercept a named tour or a route to/in/around a destination.
+    const withoutPickup=q.replace(/\b(?:staying (?:in|at)|based (?:in|at)|pickup (?:from|at)|pick-up (?:from|at)|our hotel is|from)\s+[^,;!?]+?(?=\s+(?:and (?:we|want|would)|with\s+\d|on\s+\d|for\s+\d)|[,;!?]|$)/ig,'');
+    if(Object.values(plannerRoutes).some(x=>x.match.test(withoutPickup)))return false;
+    if(/\b(?:tour|day trip)\s+(?:to|in|around|of)\s+\p{L}/iu.test(withoutPickup))return false;
+    if(/\b(?:quote|book|price|cost|fare|how much)\b/i.test(q)&&!partySize(q)&&!/\b(?:staying|based|pick.?up|from)\b/i.test(q))return false;
+    return /\b(?:a tour|some tours?|day tours?|day trips?|sightseeing|tour for|tour options|tours for|tours from|private tour|tour please)\b/i.test(q)||/^(?:tour|tours)[.!? ]*$/i.test(q);
+  }
   function plannerReply(q,old){
     const prior=old.plan||{},plan={...prior,interests:[...(prior.interests||[])],excluded:[...(prior.excluded||[])]};
     const state={...old,mode:'tour',planning:true,plan,skipped:{...(old.skipped||{})}};
@@ -269,7 +280,7 @@
     else if(/\b(?:balanced|moderate|normal pace)\b/i.test(q))plan.pace='balanced';
     const topics=[['culture',/\b(?:culture|temples?|rice terraces?|traditional|villages?)\b/i],['coast',/\b(?:sunset|beaches?|coast|ocean|kecak)\b/i],['scenery',/\b(?:mountains?|volcano|views?|scenic|countryside|nature)\b/i],['quiet',/\b(?:quiet|less crowded|no crowds|peaceful|hidden gems)\b/i]];
     for(const [name,re] of topics)if(re.test(q)){if(new RegExp('\\b(?:no|skip|without|avoid|not interested in)\\s+(?:the\\s+)?'+(name==='coast'?'(?:beach|sunset|coast)':name==='culture'?'(?:temple|culture)':name==='scenery'?'(?:mountains?|volcano|views?)':'(?:quiet|crowds?)'),'i').test(q)){plan.excluded=[...new Set([...plan.excluded,name])];plan.interests=plan.interests.filter(x=>x!==name)}else{plan.interests=[...new Set([...plan.interests,name])];plan.excluded=plan.excluded.filter(x=>x!==name)}}
-    const pickup=q.match(/\b(?:staying (?:in|at)|based (?:in|at)|pickup (?:from|at)|pick-up (?:from|at)|our hotel is)\s+([^,;!?]+?)(?=\s+(?:and (?:we|want|would)|with\s+\d|on\s+\d)|[,;!?]|$)/i)?.[1];
+    const pickup=q.match(/\b(?:staying (?:in|at)|based (?:in|at)|pickup (?:from|at)|pick-up (?:from|at)|our hotel is|from)\s+([^,;!?]+?)(?=\s+(?:and (?:we|want|would)|with\s+\d|on\s+\d)|[,;!?]|$)/i)?.[1];
     const knownBase=/^(?:sanur|kuta|legian|ubud|canggu|seminyak|nusa dua|jimbaran|uluwatu|sidemen|amed|lovina|kintamani)[.!? ]*$/i;
     const pureBase=plan.awaiting==='base'&&knownBase.test(q)&&!/\b(?:tour|choose|prefer|instead)\b/i.test(q);
     if(pickup)state.place=placeText(pickup);
@@ -329,7 +340,7 @@
     const social=/^(?:hi|hey|hello|hiya|good\s+(?:morning|afternoon|evening)|g['’]?day|halo|hallo|selamat\s+(?:pagi|siang|sore|malam))(?:[\s,]+(?:there|budi|kawan|mate))?[\s.!?]*$/i;
     const identity=/^(?:who are you|are you (?:budi|kawan|a real person|human)|is (?:that|this) budi)[\s.!?]*$/i;
     const contactBudi=/^(?:(?:can|could|may) (?:i|we) |i(?:['’]d like| want) to |(?:please|help me) )?(?:talk to|speak (?:to|with)|message|contact|whatsapp)(?:\s+with)?\s+budi(?:\s+please)?[\s.!?]*$/i;
-    if(!old.pendingTour&&(old.planning||plannerStart.test(q)||plannerCompare.test(q)&&/\b(?:ubud|uluwatu|sidemen|east bali|kintamani)\b/i.test(q))&&!/\b(?:airport|dps|ngurah rai|refund|cancel|deposit|payment|my booking|our booking|already booked|multi[ -]day|several days|island trip|nusa penida|nusa lembongan|hotel[ -]to[ -]hotel|hotel transfer|port transfer|fast boat|ferry)\b/i.test(q)&&!contactBudi.test(q)&&!social.test(q)&&!identity.test(q))return plannerReply(q,old);
+    if(!old.pendingTour&&(old.planning||plannerStart.test(q)||genericTourDiscovery(q)||plannerCompare.test(q)&&/\b(?:ubud|uluwatu|sidemen|east bali|kintamani)\b/i.test(q))&&!/\b(?:airport|dps|ngurah rai|refund|cancel|deposit|payment|my booking|our booking|already booked|multi[ -]day|several days|island trip|nusa penida|nusa lembongan|hotel[ -]to[ -]hotel|hotel transfer|port transfer|fast boat|ferry)\b/i.test(q)&&!contactBudi.test(q)&&!social.test(q)&&!identity.test(q))return plannerReply(q,old);
     if(old.mode==='tour'&&old.pendingTour){
       const { pendingTour:pending,...unchanged }=old;
       const command=q.toLowerCase().replace(/[.!?]+$/,'').trim();
@@ -365,7 +376,7 @@
     if(meetingIntent.test(q)&&!priceIntent.test(q)&&(d.mode!=='tour'||/\b(?:airport|arrival|arrivals|dps|ngurah rai)\b/i.test(q)))return guideReply(d,guideLines.meeting,'meeting-recorded',{contact:true,direct:true});
     if(!/\b(?:already booked|my booking|our booking|refund|cancel|where is (?:my|our|the) driver|deposit|payment)\b/i.test(q)){
       const explicitAirport=/\b(?:airport|ngurah rai|dps)\b/i.test(q);
-      if(!explicitAirport&&(old.mode==='tour'||dayTourIntent.test(q)||uluwatuOuting(q)||fireShow.test(q)))return tourReply(q,old);
+      if(!explicitAirport&&!/\b(?:transfer|shuttle|ferry|fast boat)\b/i.test(q)&&(old.mode==='tour'||dayTourIntent.test(q)||uluwatuOuting(q)||fireShow.test(q)||/\b(?:tour|day trip)\s+(?:to|in|around|of)\s+\p{L}/iu.test(q)))return tourReply(q,old);
       if(old.mode==='tour'&&explicitAirport)return makeReply(q,{},rates);
     }
     if(needsHuman.test(q)||/\bwhere is (?:my|our|the) driver\b/i.test(q))return guideReply(d,'Please contact Budi directly to check a booking, availability or payment. I can’t confirm, change or cancel bookings or promise a refund.','',{contact:true,direct:true});
