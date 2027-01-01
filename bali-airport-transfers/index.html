@@ -28,17 +28,18 @@ section{padding:30px 0;border-bottom:1px solid var(--line)}.airport-rates{backgr
 <section class="airport-rates"><h2>Airport transfer prices</h2><button type="button" class="kawan-section-trigger" data-kawan-trigger aria-controls="kawan-panel" aria-expanded="false"><span>Ask Kawan about fares</span><small>Your AI Bali guide</small></button><p class="small">Airport-to-hotel guide fares include Rp 300,000 to Kuta, Rp 350,000 to Sanur and Rp 500,000 to Ubud. All prices are in Indonesian Rupiah (IDR). Ask Budi to confirm the final fare for your trip.</p><div class="price-grid"><div class="price"><span>Kuta</span><strong>Rp 300,000</strong></div><div class="price"><span>Legian</span><strong>Rp 300,000</strong></div><div class="price"><span>Jimbaran</span><strong>Rp 300,000</strong></div><div class="price"><span>Sanur</span><strong>Rp 350,000</strong></div><div class="price"><span>Seminyak</span><strong>Rp 400,000</strong></div><div class="price"><span>Nusa Dua</span><strong>Rp 400,000</strong></div><div class="price"><span>Canggu</span><strong>Rp 450,000</strong></div><div class="price"><span>Ubud</span><strong>Rp 500,000</strong></div><div class="price"><span>Uluwatu</span><strong>Rp 500,000</strong></div></div><details class="price-toggle"><summary>See prices for more Bali destinations</summary><div class="price-grid"><div class="price"><span>Tanah Lot</span><strong>Rp 550,000</strong></div><div class="price"><span>Padang Bai</span><strong>Rp 600,000</strong></div><div class="price"><span>Kintamani</span><strong>Rp 800,000</strong></div><div class="price"><span>Candi Dasa</span><strong>Rp 800,000</strong></div><div class="price"><span>Lovina</span><strong>Rp 900,000</strong></div><div class="price"><span>Medewi</span><strong>Rp 900,000</strong></div><div class="price"><span>Pemuteran</span><strong>Rp 1,000,000</strong></div><div class="price"><span>Amed / Tulamben</span><strong>Rp 1,000,000</strong></div><div class="price"><span>Gilimanuk</span><strong>Rp 1,100,000</strong></div></div></details><p class="small">Need somewhere else? Add your hotel and destination in the <a href="#airport-enquiry">form below</a>. Transfers can be arranged across Bali.</p>
 <div class="airport-quick-quote">
   <a class="btn" href="https://wa.me/6285738148276?text=Hi%20Budi%2C%20could%20I%20get%20a%20quote%20for%20a%20Bali%20airport%20transfer%3F%0A%0ATravel%20date%20%28if%20known%29%3A%0ANumber%20of%20passengers%3A%0AHotel%20or%20area%3A%0A%0AThank%20you%21" data-lead-source="airport_quick_quote" target="_blank" rel="noopener">Ask Budi for a transfer quote</a>
-  <p class="small">No flight number yet? You can still ask on WhatsApp.</p>
+  <p class="small">No flight number yet? You can still ask on WhatsApp. For return transfers with separate dates, use the holiday transfer planner.</p>
+  <a class="btn" style="background:#fff;color:#176b4d;border:1px solid #176b4d" data-enquiry-form data-lead-source="airport_package" href="/bali-transfer-package/">Plan all your holiday transfers</a>
 </div></section>
 <section id="airport-enquiry"><h2>Request your transfer</h2><p class="form-intro"><strong>How it works:</strong> Fill in your details → Send via WhatsApp → Budi confirms your price and availability.</p><form id="airport-transfer-form" class="airport-form">
 <div class="form-fields">
 <label>Your name <input name="guest" autocomplete="name" placeholder="Your full name" required maxlength="100"></label>
 <label>Transfer type <select name="direction" required><option value="">Choose a transfer</option><option>Airport arrival pickup</option><option>Airport departure drop-off</option><option>Return airport transfers</option></select></label>
-<label>Travel date <input name="date" type="date" required></label>
-<label>Flight number <input name="flight" placeholder="e.g. QF43" required maxlength="30"></label>
-<label>Flight arrival or departure time (Bali time) <input name="time" type="time" required></label>
+<label>Travel date (optional) <input name="date" type="date"></label>
+<label>Flight number (optional) <input name="flight" placeholder="e.g. QF43" maxlength="30"></label>
+<label>Flight arrival or departure time (Bali, optional) <input name="time" type="time"></label>
 <label>Number of passengers <input name="passengers" type="number" min="1" max="50" value="2" required></label>
-<label>Hotel or villa name <input name="hotel" placeholder="Accommodation name" required maxlength="150"></label>
+<label>Hotel or villa name (optional) <input name="hotel" placeholder="Accommodation name" maxlength="150"></label>
 <label>Hotel area / address <input name="area" placeholder="e.g. Ubud, Seminyak, Canggu" required maxlength="200"></label>
 <label class="form-wide">Luggage, child seats or other requests (optional) <textarea name="notes" rows="3" maxlength="600" placeholder="Number of suitcases, child seat requirements, extra stops..."></textarea></label>
 </div>
@@ -65,13 +66,14 @@ document.getElementById('airport-transfer-form').addEventListener('submit',funct
   const f=new FormData(this);
   const v=k=>String(f.get(k)||'').trim();
   const lines=['Hi Budi, I would like a Bali airport transfer quote.','',
-    'Name: '+v('guest'),'Transfer: '+v('direction'),'Travel date: '+v('date'),
-    'Flight number: '+v('flight'),'Flight time (Bali): '+v('time'),
-    'Passengers: '+v('passengers'),'Hotel / villa: '+v('hotel'),
+    'Name: '+v('guest'),'Transfer: '+v('direction'),'Travel date: '+(v('date')||'To be confirmed'),
+    'Flight number: '+(v('flight')||'To be confirmed'),'Flight time (Bali): '+(v('time')||'To be confirmed'),
+    'Passengers: '+v('passengers'),'Hotel / villa: '+(v('hotel')||'To be confirmed'),
     'Area / address: '+v('area')];
   if(v('notes'))lines.push('Extra details: '+v('notes'));
   lines.push('','Please confirm availability and the total price. Thank you.');
-  const url='https://wa.me/6285738148276?text='+encodeURIComponent(lines.join('\n'));
+  if(typeof window.gtag==='function'){window.gtag('event','transfer_quote_handoff',{quote_type:'airport',click_source:'airport_form',transport_type:'beacon'});window.gtag('event','whatsapp_click',{click_source:'airport_form',transport_type:'beacon'});}
+  const url='https://api.whatsapp.com/send?phone=6285738148276&text='+encodeURIComponent(lines.join('\n'));
   window.location.href=url;
 });
 </script>

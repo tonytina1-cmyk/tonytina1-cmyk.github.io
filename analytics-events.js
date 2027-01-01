@@ -375,6 +375,17 @@
     initialisePageEnhancements();
   }
 
+  // Track first interaction per transfer form, never send user-entered details.
+  var startedTransferForms = new Set();
+  function trackTransferStart(event) {
+    var form = event.target.closest('#airport-transfer-form, #transfer-form');
+    if (!form || startedTransferForms.has(form)) return;
+    startedTransferForms.add(form);
+    sendAnalyticsEvent('transfer_quote_start', { quote_type: form.id === 'airport-transfer-form' ? 'airport' : 'hotel' });
+  }
+  document.addEventListener('input', trackTransferStart, true);
+  document.addEventListener('change', trackTransferStart, true);
+
   // Contact clicks indicate intent only; receipt of an enquiry is not observable here.
   document.addEventListener('click', function (event) {
     var link = event.target.closest('a[href*="api.whatsapp.com/send"], a[href*="wa.me/"]');
