@@ -243,12 +243,12 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
             </select>
           </label>
           <div class="form-two">
-            <label>Date (optional)<input id="date" name="date" type="date"></label>
+            <label><span id="trip-date-label">Date (optional)</span><input id="date" name="date" type="date"></label>
             <label>Guests<input id="guests" name="guests" type="number" min="1" max="20" step="1" value="2" required></label>
           </div>
-          <label>Pickup area (optional)
+          <label><span id="trip-area-label">Pickup or destination area (optional)</span>
   <select id="pickup" name="pickup">
-    <option value="">Choose pickup area</option>
+    <option value="">Choose area</option>
     <option value="Bali Airport (DPS)">Bali Airport (DPS)</option>
     <option value="Kuta">Kuta</option>
     <option value="Legian">Legian</option>
@@ -276,7 +276,7 @@ header .brand,header .brand small,header .brand-copy,header .nav a,.site-header 
   </select>
 </label>
           <button class="btn btn-wa btn-block" type="submit" aria-describedby="handoff-note">Continue to contact details</button>
-          <p class="form-note" id="handoff-note">On the next step, enter your name, contact details, hotel or exact pickup location and any notes in TBT’s booking form. Nothing is sent to the booking team until you submit that form. No payment is required to enquire.</p>
+          <p class="form-note" id="handoff-note">On the next step, enter your name, contact details, exact hotel or villa and any other trip details. Nothing is sent to the booking team until you submit that form. No payment is required to enquire.</p>
         </form>
       </div>
     </section></main><footer class="footer">
@@ -307,6 +307,24 @@ const waForm = document.getElementById('waForm');
 if (waForm) {
   const serviceField = document.getElementById('service');
   const pickupField = document.getElementById('pickup');
+  const areaLabel = document.getElementById('trip-area-label');
+  const dateLabel = document.getElementById('trip-date-label');
+  const airportOption = Array.from(pickupField.options).find(option => option.value === 'Bali Airport (DPS)');
+  function updateTripLabels() {
+    const arrival = serviceField.value === 'Airport Pickup';
+    const departure = serviceField.value === 'Airport Drop-off';
+    const airportTransfer = arrival || departure;
+    areaLabel.textContent = arrival ? 'Destination area (optional)' : 'Pickup area (optional)';
+    dateLabel.textContent = arrival ? 'Arrival date (optional)' : departure ? 'Departure date (optional)' : 'Date (optional)';
+    pickupField.options[0].textContent = arrival ? 'Choose destination area' : 'Choose pickup area';
+    if (airportOption) {
+      airportOption.disabled = airportTransfer;
+      airportOption.hidden = airportTransfer;
+      if (airportTransfer && pickupField.value === airportOption.value) pickupField.value = '';
+    }
+  }
+  serviceField.addEventListener('change', updateTripLabels);
+  updateTripLabels();
   // Only fixed choices are passed to the separate booking form. Never add notes, exact locations or contact details here.
   const serviceOptions = new Set(Array.from(serviceField.options, option => option.value));
   const pickupOptions = new Set(Array.from(pickupField.options, option => option.value));
@@ -319,7 +337,7 @@ if (waForm) {
     if (!serviceOptions.has(service) || !Number.isInteger(guests) || guests < 1 || guests > 20) return;
     const params = new URLSearchParams({ tour: service, guests, source: 'tbt-website' });
     if (/^\d{4}-\d{2}-\d{2}$/.test(date)) params.set('date', date);
-    if (pickup && pickupOptions.has(pickup)) params.set('pickup', pickup);
+    if (pickup && pickupOptions.has(pickup) && !((service === 'Airport Pickup' || service === 'Airport Drop-off') && pickup === 'Bali Airport (DPS)')) params.set('pickup', pickup);
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'booking_form_continue', { click_source: 'website_plan_trip', service, transport_type: 'beacon' });
     }
